@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/img/in.png" alt="crackthehack.in" width="80">
+  <img src="assets/img/bots.svg" alt="Developer and hacker bots animation" width="200">
 </p>
 
 <h1 align="center">crackthehack.in</h1>
