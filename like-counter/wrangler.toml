@@ -1,0 +1,9 @@
+name = "crackthehack-likes"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# After you create the KV namespace, paste its id below (wrangler prints it,
+# or copy it from the dashboard). The binding name MUST stay "LIKES".
+[[kv_namespaces]]
+binding = "LIKES"
+id = "PASTE_YOUR_KV_NAMESPACE_ID_HERE"
