@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEH v11 - My Exam Experience &amp; How to Prepare &middot; Utkarsh Barethiya</title>
+<meta name="description" content="How I passed the Certified Ethical Hacker (CEH v11, 312-50) MCQ exam in December 2021 - the format, the 20 modules, what to memorise versus understand, and the resources that actually helped.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://crackthehack-likes.utkarshbarethiya01.workers.dev; object-src 'none'; base-uri 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="icon" href="../assets/img/in.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/portfolio.css?v=1796773083">
+<link rel="stylesheet" href="style.css?v=1796813900">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+<symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+<symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+<symbol id="ic-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+</svg>
+<div class="layout">
+<aside class="sidebar wu-sidebar" id="top">
+    <a class="s-brand" href="../index.html" aria-label="Home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7 L11 12 L6 17 M13 17 L20 17"/></svg></span></a>
+    <div class="s-name">Utkarsh Barethiya</div>
+    <div class="s-role">Security Consultant · Pentester</div>
+    <p class="s-bio">Field notes from offensive security - exams, labs, Active Directory, Windows and web.</p>
+    <a class="s-back" href="../index.html"><svg class="ic"><use href="#ic-arrow-left"/></svg> Back to site</a>
+    <nav class="browse"><p class="browse-title">Browse</p><a class="all-link" href="index.html#cat=all" data-filter="all">All writeups <span class="n">8</span></a><p class="group-title">Certifications</p><details class="cat" data-cat="CRTO"><summary class="cat-sum" data-filter="CRTO"><span class="cat-name">CRTO</span><span class="n">3</span></summary><div class="cat-items"><span class="post-link post-soon">Exam experience<span class="soon">soon</span></span><details class="subcat"><summary class="subcat-sum"><span class="cat-name">Lab Challenges</span><span class="n">3</span></summary><div class="subcat-items"><a class="post-link" href="crto-credential-access.html">Credential Access</a><a class="post-link" href="crto-kerberos-delegation.html">Kerberos</a><a class="post-link" href="crto-applocker-bypass.html">AppLocker</a></div></details></div></details><details class="cat" data-cat="CRTP"><summary class="cat-sum" data-filter="CRTP"><span class="cat-name">CRTP</span><span class="n">2</span></summary><div class="cat-items"><a class="post-link" href="crtp-exam-experience.html">Exam experience</a><a class="post-link" href="crtp-ad-methodology.html">Lab flags</a></div></details><details class="cat" data-cat="eJPT"><summary class="cat-sum" data-filter="eJPT"><span class="cat-name">eJPT</span><span class="n">1</span></summary><div class="cat-items"><a class="post-link" href="ejpt-exam-experience.html">Exam experience</a></div></details><details class="cat" data-cat="CEHv11" open><summary class="cat-sum active" data-filter="CEHv11"><span class="cat-name">CEHv11</span><span class="n">1</span></summary><div class="cat-items"><a class="post-link active" href="ceh-exam-experience.html">Exam experience</a></div></details><p class="group-title">Bypasses</p><details class="cat" data-cat="Windows"><summary class="cat-sum" data-filter="Windows"><span class="cat-name">Windows</span><span class="n">1</span></summary><div class="cat-items"><details class="subcat"><summary class="subcat-sum"><span class="cat-name">Application</span><span class="n">1</span></summary><div class="subcat-items"><a class="post-link" href="application-binary-patching.html">Sublime Text - 4143</a></div></details></div></details><a class="cat-link cat-soon" href="index.html#cat=Web" data-filter="Web"><span class="cat-name">Web</span><span class="soon">soon</span></a></nav>
+    
+      <div class="bots-scene" aria-hidden="true" title="Build. Break. Patch. Repeat.">
+        <style>
+        .bots-scene{margin-top:auto;padding-top:4px}
+        .bots-scene svg{width:100%;height:auto;display:block;max-width:184px;margin:0 auto}
+        .bots-scene .b-bob{animation:bsBob 1.1s ease-in-out infinite}
+        .bots-scene .b-builder{animation:bsChase 20s ease-in-out infinite}
+        .bots-scene .arm-build{transform-box:fill-box;transform-origin:left center;animation:bsHammer 20s ease-in-out infinite}
+        .bots-scene .b-troub{animation:bsTroub 20s ease-in-out infinite}
+        .bots-scene .arm-push{transform-box:fill-box;transform-origin:right center;animation:bsPush 20s ease-in-out infinite}
+        .bots-scene .blk{transform-box:fill-box;transform-origin:center}
+        .bots-scene .blk1{animation:blkA 20s ease-in-out infinite}
+        .bots-scene .blk2{animation:blkB 20s ease-in-out infinite}
+        .bots-scene .blk3{animation:blkC 20s ease-in-out infinite}
+        .bots-scene .arm-wave,.bots-scene .arm-wave2{transform-box:fill-box;transform-origin:top center}
+        .bots-scene .speech,.bots-scene .speech2{opacity:0;transition:opacity .2s}
+        .bots-scene .pop{opacity:0;transform-box:fill-box;transform-origin:center}
+        .bots-scene .pop-found{animation:bsFound 20s ease-in-out infinite}
+        .bots-scene .pop-fixed{animation:bsFixed 20s ease-in-out infinite}
+        .bots-scene .pop-bypass{animation:bsBypass 20s ease-in-out infinite}
+        .bots-scene .botlabel{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:.5px}
+        .bots-scene:hover .b-bob,.bots-scene:hover .b-builder,.bots-scene:hover .arm-build,.bots-scene:hover .b-troub,.bots-scene:hover .arm-push,.bots-scene:hover .blk,.bots-scene:hover .pop{animation-play-state:paused}
+        .bots-scene:hover .speech,.bots-scene:hover .speech2{opacity:1}
+        .bots-scene:hover .arm-wave{animation:bsWave .5s ease-in-out infinite}
+        .bots-scene:hover .arm-wave2{animation:bsWave .5s ease-in-out .12s infinite}
+        @keyframes bsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+        @keyframes bsHammer{0%{transform:rotate(0)}1%{transform:rotate(-24deg)}3%{transform:rotate(0)}5%{transform:rotate(-24deg)}7%{transform:rotate(0)}9%{transform:rotate(-24deg)}11%{transform:rotate(0)}13%,44%{transform:rotate(0)}46%{transform:rotate(-24deg)}48%{transform:rotate(0)}49%{transform:rotate(-24deg)}51%{transform:rotate(0)}52%{transform:rotate(-24deg)}54%{transform:rotate(0)}55%,100%{transform:rotate(0)}}
+        @keyframes bsChase{0%,19%{transform:translateX(0)}24%{transform:translateX(20px)}31%{transform:translateX(125px)}36%{transform:translateX(125px)}42%,100%{transform:translateX(0)}}
+        @keyframes bsTroub{0%,12%{transform:translateX(120px)}16%{transform:translateX(0)}17%{transform:translateX(-5px)}19%{transform:translateX(3px)}25%{transform:translateX(120px)}62%{transform:translateX(120px)}70%{transform:translateX(0)}71%{transform:translateX(-5px)}73%{transform:translateX(3px)}82%{transform:translateX(120px)}100%{transform:translateX(120px)}}
+        @keyframes bsPush{0%,13%{transform:rotate(0)}17%{transform:rotate(-18deg)}20%{transform:rotate(4deg)}26%,66%{transform:rotate(0)}71%{transform:rotate(-18deg)}74%{transform:rotate(4deg)}80%,100%{transform:rotate(0)}}
+        @keyframes blkA{0%,1%{opacity:0;transform:translateY(6px) scale(.5)}3%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkB{0%,5%{opacity:0;transform:translateY(6px) scale(.5)}7%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(7px,16px) rotate(48deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(7px,16px) rotate(48deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkC{0%,9%{opacity:0;transform:translateY(6px) scale(.5)}11%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes bsFound{0%,17%{opacity:0;transform:translateY(5px) scale(.7)}21%{opacity:1;transform:translateY(0) scale(1)}28%{opacity:1;transform:translateY(-5px)}33%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsFixed{0%,49%{opacity:0;transform:translateY(5px) scale(.7)}53%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-5px)}65%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsBypass{0%,73%{opacity:0;transform:translateY(5px) scale(.7)}77%{opacity:1;transform:translateY(0) scale(1)}84%{opacity:1;transform:translateY(-5px)}89%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsWave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-26deg)}}
+        @media (prefers-reduced-motion:reduce){.bots-scene .b-bob,.bots-scene .b-builder,.bots-scene .arm-build,.bots-scene .b-troub,.bots-scene .arm-push,.bots-scene .blk{animation:none}.bots-scene .blk{opacity:1}.bots-scene .pop{display:none}}
+        </style>
+        <svg viewBox="0 0 172 104" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="85.5" x2="156" y2="85.5" stroke="#e0ddd3" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="blocks">
+            <rect class="blk blk1" x="92" y="70" width="14" height="11" rx="2" fill="#2457d6"/>
+            <rect class="blk blk2" x="94" y="59" width="11" height="11" rx="2" fill="#5b8cff"/>
+            <rect class="blk blk3" x="95" y="49" width="9" height="10" rx="2" fill="#8fb0f0"/>
+          </g>
+          <g class="b-builder"><g class="b-bob">
+            <rect x="44" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="58" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="40" y="58" width="30" height="22" rx="7" fill="#16181d"/>
+            <rect x="44" y="45" width="22" height="15" rx="6" fill="#262a32"/>
+            <line x1="55" y1="45" x2="55" y2="39" stroke="#16181d" stroke-width="2"/>
+            <circle cx="55" cy="38" r="2" fill="#5b8cff"/>
+            <circle cx="50" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <circle cx="60" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <path d="M50 55.5 q5 4 10 0" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-wave"><rect x="37" y="60" width="4" height="14" rx="2" fill="#262a32"/></g>
+            <g class="arm-build"><rect x="69" y="60" width="18" height="4" rx="2" fill="#262a32"/><rect x="84" y="54" width="5" height="11" rx="1.5" fill="#2457d6"/></g>
+            <g class="speech"><rect x="31" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M45 38 l4 5 l3 -5 z" fill="#fff"/><text x="46" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+          </g><text class="botlabel" x="55" y="99" text-anchor="middle" fill="#2457d6">DEVELOPER</text></g>
+          <g class="b-troub">
+            <rect x="122" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="136" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="118" y="58" width="30" height="22" rx="7" fill="#e24b4a"/>
+            <rect x="122" y="45" width="22" height="15" rx="6" fill="#ef6b6a"/>
+            <path d="M124 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <path d="M138 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <circle cx="128" cy="51.5" r="2.2" fill="#16181d"/>
+            <circle cx="138" cy="51.5" r="2.2" fill="#16181d"/>
+            <path d="M128 55.5 q5 4 10 0" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-push"><rect x="104" y="60" width="16" height="4" rx="2" fill="#ef6b6a"/></g>
+            <g class="arm-wave2"><rect x="147" y="60" width="4" height="14" rx="2" fill="#ef6b6a"/></g>
+            <g class="speech2"><rect x="108" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M123 38 l4 5 l3 -5 z" fill="#fff"/><text x="123" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+            <text class="botlabel" x="133" y="99" text-anchor="middle" fill="#e24b4a">HACKER</text>
+          </g>
+          <g class="pop pop-found">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <ellipse cx="76" cy="35.5" rx="4" ry="5" fill="#16181d"/>
+            <line x1="72" y1="33" x2="80" y2="33" stroke="#16181d" stroke-width="1"/>
+            <line x1="71.5" y1="35.5" x2="80.5" y2="35.5" stroke="#16181d" stroke-width="1"/>
+            <line x1="72" y1="38" x2="80" y2="38" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="74" y2="28" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="78" y2="28" stroke="#16181d" stroke-width="1"/>
+            <text x="87" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bug Found!</text>
+          </g>
+          <g class="pop pop-fixed">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#a9d39a" stroke-width="1"/>
+            <path d="M72 35.5 l3 3 l6 -7" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="86" y="38.5" font-family="monospace" font-size="9" fill="#2e7d32">Bug Fixed!</text>
+          </g>
+          <g class="pop pop-bypass">
+            <rect x="60" y="27" width="90" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <text x="71" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bypassed😂</text>
+          </g>
+        </svg>
+      </div>
+
+    <div class="s-foot">&copy; 2026 · <span class="mono">crackthehack.in</span></div>
+  </aside>
+  <main class="content">
+    <div class="wu-article">
+      <article class="article">
+        <div class="post-head">
+          <div class="post-meta">
+            <span class="wu-cat">CEH v11</span>
+            <span><svg class="ic"><use href="#ic-calendar"/></svg> Dec 18, 2021</span>
+            <span><svg class="ic"><use href="#ic-clock"/></svg> 6 min read</span>
+          </div>
+          <h1>CEH v11: My Exam Experience and How I&#x27;d Prepare</h1>
+          <p class="post-lede">How I passed the Certified Ethical Hacker (CEH v11, 312-50) multiple-choice exam in December 2021 - the format, the 20 modules, what to memorise versus understand, and the lean set of resources that actually helped.</p>
+        </div>
+        <div class="post-body">
+<p>The <strong>Certified Ethical Hacker (CEH)</strong> from <strong>EC-Council</strong> was the first certification I put on paper, back in <strong>December 2021</strong> (CEH v11, exam code <strong>312-50</strong>). It&rsquo;s a broad, theory-heavy multiple-choice exam rather than a hands-on lab - so this writeup is about <strong>how the exam is actually built, how I studied, and what I&rsquo;d tell anyone sitting it</strong>, not a walkthrough of questions (those are under NDA).</p>
+<details class="section-dropdown" id="overview">
+<summary><span>Overview</span><span class="dropdown-icon">+</span></summary>
+<div class="section-dropdown-content">
+<p>CEH is EC-Council&rsquo;s entry-to-intermediate certification covering the breadth of offensive security - reconnaissance through to cryptography. The v11 <strong>knowledge exam</strong> is pure theory; a separate, optional <strong>CEH Practical</strong> adds a hands-on lab, and passing both earns <strong>CEH Master</strong>.</p>
+<p>The format for the knowledge exam:</p>
+<ul>
+<li><strong>125 multiple-choice questions</strong> - four options each, one correct answer.</li>
+<li><strong>4-hour time limit</strong> - roughly two minutes a question, though most people finish well inside it.</li>
+<li><strong>20 modules</strong>, from footprinting and scanning to cloud, IoT/OT and cryptography.</li>
+<li><strong>Variable cut score (~60-85%, usually around 70%)</strong> - EC-Council sets the pass mark per exam form based on difficulty, so there is no single fixed number to aim at.</li>
+<li><strong>Delivered</strong> through the ECC exam portal / Pearson VUE, proctored at a test centre or online.</li>
+</ul>
+<p><strong>Eligibility:</strong> either complete official EC-Council training, or apply via the experience pathway (two years of infosec experience plus a $100 application fee). It&rsquo;s ANSI-accredited (ISO/IEC 17024), which is part of why it turns up on so many job and government baseline requirements.</p>
+</div>
+</details>
+<h2 id="how-the-exam-is-built">How the exam is built</h2>
+<p>CEH v11 spreads its 125 questions across 20 modules. It helps to stop thinking of them as a flat list and group them by what they&rsquo;re really testing:</p>
+<ul>
+<li><strong>Recon &amp; discovery</strong> - Intro to Ethical Hacking, Footprinting &amp; Reconnaissance, Scanning Networks, Enumeration, Vulnerability Analysis.</li>
+<li><strong>Host attacks</strong> - System Hacking, Malware Threats, Sniffing, Social Engineering.</li>
+<li><strong>Network attacks</strong> - Denial-of-Service, Session Hijacking, Evading IDS / Firewalls / Honeypots.</li>
+<li><strong>Web &amp; app</strong> - Hacking Web Servers, Hacking Web Applications, SQL Injection.</li>
+<li><strong>Wireless, mobile &amp; modern</strong> - Hacking Wireless Networks, Mobile Platforms, IoT &amp; OT, Cloud Computing.</li>
+<li><strong>Cryptography</strong> - the lone module everyone underestimates.</li>
+</ul>
+<p>Question style rewards knowing <strong>tools and what they&rsquo;re for</strong>, the <strong>order of steps</strong> in a process, and a handful of topics in surprising depth - v11 in particular leans on cloud and containers (Docker, Kubernetes) and IoT. Almost nothing is a live task; it&rsquo;s recognition and recall.</p>
+<h2 id="how-i-studied">How I studied</h2>
+<p>The single most useful thing I did was split everything into two piles: <strong>things to memorise</strong> (TTL values, ports, wireless standards) and <strong>concepts to understand</strong> (the phases of an attack, why a control works). I went through the material three times, going deeper on weak areas each pass, and kept a running <strong>tool &rarr; purpose</strong> list because that&rsquo;s where a lot of the marks live. The malware categories overlap enough that I kept a comparison table to keep them straight:</p>
+<table>
+<thead><tr><th>Type</th><th>What defines it</th><th>How it spreads</th></tr></thead>
+<tbody>
+<tr><td>Virus</td><td>Needs a host file and user action to run</td><td>Attaches to files / media</td></tr>
+<tr><td>Worm</td><td>Self-replicating, needs no host</td><td>Across the network on its own</td></tr>
+<tr><td>Trojan</td><td>Disguised as legitimate software</td><td>User is tricked into running it</td></tr>
+<tr><td>Ransomware</td><td>Encrypts data and demands payment</td><td>Phishing / exploit kits</td></tr>
+<tr><td>Rootkit</td><td>Hides its presence at OS / kernel level</td><td>Bundled with other malware</td></tr>
+</tbody>
+</table>
+<h2 id="what-to-memorise">What actually needs memorising</h2>
+<p>A real chunk of the exam is pure recall. These are the buckets worth drilling until they&rsquo;re automatic - they&rsquo;re free marks that tired candidates drop:</p>
+<table>
+<thead><tr><th>Bucket</th><th>Worth knowing cold</th></tr></thead>
+<tbody>
+<tr><td>Default TTL</td><td>Windows 128 &middot; Linux/Unix 64 &middot; network gear (Cisco) 255</td></tr>
+<tr><td>Common ports</td><td>21 FTP &middot; 22 SSH &middot; 23 Telnet &middot; 25 SMTP &middot; 53 DNS &middot; 80 HTTP &middot; 110 POP3 &middot; 143 IMAP &middot; 443 HTTPS &middot; 445 SMB &middot; 3389 RDP</td></tr>
+<tr><td>Nmap scan types</td><td>-sS SYN &middot; -sT connect &middot; -sU UDP &middot; -sn ping sweep &middot; -O OS detection</td></tr>
+<tr><td>Wireless</td><td>WEP (RC4, broken) &middot; WPA (TKIP) &middot; WPA2 (AES-CCMP) &middot; 802.11 a/b/g/n/ac</td></tr>
+<tr><td>ICMP types</td><td>0 echo reply &middot; 8 echo request &middot; 3 destination unreachable &middot; 11 time exceeded</td></tr>
+</tbody>
+</table>
+<h2 id="exam-day-logistics">Exam day &amp; logistics</h2>
+<p>I sat it as a proctored online exam. Setup took longer than the exam stress itself - you install remote-access software (TeamViewer-style) so the proctor can watch your screen, and you clear the room and desk first. The four-hour window is generous; I was done comfortably inside it, flagging anything I wasn&rsquo;t sure of and sweeping back at the end. One quirk worth knowing: the result didn&rsquo;t land by email straight away - it took a day or two to show up.</p>
+<p>What worked in the chair:</p>
+<ul>
+<li><strong>Read the whole stem.</strong> Plenty of questions hinge on one qualifying word - &ldquo;passive&rdquo;, &ldquo;first step&rdquo;, &ldquo;best&rdquo;.</li>
+<li><strong>Eliminate to two.</strong> Kill the two obviously-wrong options, then reason between the last pair.</li>
+<li><strong>Flag and move.</strong> Never burn five minutes on one question when 124 others are waiting.</li>
+<li><strong>Watch the tool distractors.</strong> Wrong answers are often real tools - just for the wrong job.</li>
+</ul>
+<h2 id="resources-that-helped">Resources that helped</h2>
+<p>I kept the stack deliberately lean:</p>
+<ul>
+<li><strong>Official EC-Council courseware</strong> - the one source worth reading end to end. The community notes below are summaries of it, not replacements, and they&rsquo;re thin on the tool/list detail the exam loves.</li>
+<li><a href="https://github.com/undergroundwires/CEH-in-bullet-points"><em>CEH in bullet points</em> (GitHub)</a> - the best free condensed review; perfect for a final-week skim.</li>
+<li><a href="https://github.com/g0rbe/CEH"><em>g0rbe/CEH</em> (GitHub)</a> - another tidy set of module notes to cross-check against.</li>
+<li><a href="https://pwnjournal.github.io/CEH"><em>How to pass CEH v11</em> - pwnjournal</a> - a realistic, no-hype account that keeps the exam in perspective.</li>
+<li><strong>r/CEH on Reddit</strong> - reassurance that it&rsquo;s manageable, plus a feel for what others found heavy.</li>
+</ul>
+<p>I&rsquo;d skip paid &ldquo;dumps&rdquo;: beyond being against EC-Council&rsquo;s policy, they train you to recognise answer strings rather than understand concepts - and these modules carry straight over into everything I did next.</p>
+<h2 id="was-it-worth-it">Was it worth it?</h2>
+<p>As a first cert, yes - with a caveat. CEH is <strong>a mile wide and an inch deep</strong>: it won&rsquo;t teach you to break into anything on its own, and it&rsquo;s theory rather than hands-on. But it hands you the <strong>vocabulary and mental map</strong> of offensive security, and it clears a lot of HR and government baseline filters. I treated it as the glossary and paired it with something practical - which is exactly what the eJPT, CRTP and CRTO work on this site did next.</p>
+        </div>
+        <div class="post-tags"><span>CEH v11</span><span>EC-Council</span><span>Ethical Hacking</span><span>Theory / MCQ</span></div>
+        <div class="post-like"><button class="like-btn" type="button" data-like="ceh-exam-experience" aria-label="Like this writeup"><span class="heart">&#9829;</span> <span class="like-count">0</span> <span class="like-label">Like</span></button> <span class="hint">if this writeup helped</span></div>
+        <div class="post-more"><p class="pm-head">More writeups</p><div class="pm-grid"><span class="pm-card pm-soon"><span class="pm-cert">CRTO</span><span class="pm-title">Exam experience</span><span class="pm-go">Soon</span></span><a class="pm-card" href="crtp-exam-experience.html"><span class="pm-cert">CRTP</span><span class="pm-title">Exam experience</span><span class="pm-go">Read <svg class="ic"><use href="#ic-external"/></svg></span></a><a class="pm-card" href="ejpt-exam-experience.html"><span class="pm-cert">eJPT</span><span class="pm-title">Exam experience</span><span class="pm-go">Read <svg class="ic"><use href="#ic-external"/></svg></span></a></div></div></div></aside>
+    </div>
+    </main>
+</div>
+<script src="../assets/js/portfolio.js?v=1796773083"></script>
+</body>
+</html>

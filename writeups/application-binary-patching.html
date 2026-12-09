@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sublime Text Build 4143: A Licence-Check Patching Case Study · Utkarsh Barethiya</title>
+<meta name="description" content="A step-by-step, screenshot-led examination of a legacy Sublime Text build, HexEd.it, executable modification, Windows permissions and SmartScreen.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://crackthehack-likes.utkarshbarethiya01.workers.dev; object-src 'none'; base-uri 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<link rel="icon" href="../assets/img/in.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/portfolio.css?v=1796773083">
+<link rel="stylesheet" href="style.css?v=1796773083">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+<symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+<symbol id="ic-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+<symbol id="ic-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="ic-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ic-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></symbol>
+</svg>
+<div class="layout">
+<aside class="sidebar wu-sidebar" id="top">
+    <a class="s-brand" href="../index.html" aria-label="Home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7 L11 12 L6 17 M13 17 L20 17"/></svg></span></a>
+    <div class="s-name">Utkarsh Barethiya</div>
+    <div class="s-role">Security Consultant · Pentester</div>
+    <p class="s-bio">Field notes from offensive security - exams, labs, Active Directory, Windows and web.</p>
+    <a class="s-back" href="../index.html"><svg class="ic"><use href="#ic-arrow-left"/></svg> Back to site</a>
+    <nav class="browse"><p class="browse-title">Browse</p><a class="all-link" href="index.html#cat=all" data-filter="all">All writeups <span class="n">8</span></a><p class="group-title">Certifications</p><details class="cat" data-cat="CRTO"><summary class="cat-sum" data-filter="CRTO"><span class="cat-name">CRTO</span><span class="n">3</span></summary><div class="cat-items"><span class="post-link post-soon">Exam experience<span class="soon">soon</span></span><details class="subcat"><summary class="subcat-sum"><span class="cat-name">Lab Challenges</span><span class="n">3</span></summary><div class="subcat-items"><a class="post-link" href="crto-credential-access.html">Credential Access</a><a class="post-link" href="crto-kerberos-delegation.html">Kerberos</a><a class="post-link" href="crto-applocker-bypass.html">AppLocker</a></div></details></div></details><details class="cat" data-cat="CRTP"><summary class="cat-sum" data-filter="CRTP"><span class="cat-name">CRTP</span><span class="n">2</span></summary><div class="cat-items"><a class="post-link" href="crtp-exam-experience.html">Exam experience</a><a class="post-link" href="crtp-ad-methodology.html">Lab flags</a></div></details><details class="cat" data-cat="eJPT"><summary class="cat-sum" data-filter="eJPT"><span class="cat-name">eJPT</span><span class="n">1</span></summary><div class="cat-items"><a class="post-link" href="ejpt-exam-experience.html">Exam experience</a></div></details><details class="cat" data-cat="CEHv11"><summary class="cat-sum" data-filter="CEHv11"><span class="cat-name">CEHv11</span><span class="n">1</span></summary><div class="cat-items"><a class="post-link" href="ceh-exam-experience.html">Exam experience</a></div></details><p class="group-title">Bypasses</p><details class="cat" data-cat="Windows" open><summary class="cat-sum active" data-filter="Windows"><span class="cat-name">Windows</span><span class="n">1</span></summary><div class="cat-items"><details class="subcat"><summary class="subcat-sum"><span class="cat-name">Application</span><span class="n">1</span></summary><div class="subcat-items"><a class="post-link active" href="application-binary-patching.html">Sublime Text - 4143</a></div></details></div></details><a class="cat-link cat-soon" href="index.html#cat=Web" data-filter="Web"><span class="cat-name">Web</span><span class="soon">soon</span></a></nav>
+    
+      <div class="bots-scene" aria-hidden="true" title="Build. Break. Patch. Repeat.">
+        <style>
+        .bots-scene{margin-top:auto;padding-top:4px}
+        .bots-scene svg{width:100%;height:auto;display:block;max-width:184px;margin:0 auto}
+        .bots-scene .b-bob{animation:bsBob 1.1s ease-in-out infinite}
+        .bots-scene .b-builder{animation:bsChase 20s ease-in-out infinite}
+        .bots-scene .arm-build{transform-box:fill-box;transform-origin:left center;animation:bsHammer 20s ease-in-out infinite}
+        .bots-scene .b-troub{animation:bsTroub 20s ease-in-out infinite}
+        .bots-scene .arm-push{transform-box:fill-box;transform-origin:right center;animation:bsPush 20s ease-in-out infinite}
+        .bots-scene .blk{transform-box:fill-box;transform-origin:center}
+        .bots-scene .blk1{animation:blkA 20s ease-in-out infinite}
+        .bots-scene .blk2{animation:blkB 20s ease-in-out infinite}
+        .bots-scene .blk3{animation:blkC 20s ease-in-out infinite}
+        .bots-scene .arm-wave,.bots-scene .arm-wave2{transform-box:fill-box;transform-origin:top center}
+        .bots-scene .speech,.bots-scene .speech2{opacity:0;transition:opacity .2s}
+        .bots-scene .pop{opacity:0;transform-box:fill-box;transform-origin:center}
+        .bots-scene .pop-found{animation:bsFound 20s ease-in-out infinite}
+        .bots-scene .pop-fixed{animation:bsFixed 20s ease-in-out infinite}
+        .bots-scene .pop-bypass{animation:bsBypass 20s ease-in-out infinite}
+        .bots-scene .botlabel{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:.5px}
+        .bots-scene:hover .b-bob,.bots-scene:hover .b-builder,.bots-scene:hover .arm-build,.bots-scene:hover .b-troub,.bots-scene:hover .arm-push,.bots-scene:hover .blk,.bots-scene:hover .pop{animation-play-state:paused}
+        .bots-scene:hover .speech,.bots-scene:hover .speech2{opacity:1}
+        .bots-scene:hover .arm-wave{animation:bsWave .5s ease-in-out infinite}
+        .bots-scene:hover .arm-wave2{animation:bsWave .5s ease-in-out .12s infinite}
+        @keyframes bsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+        @keyframes bsHammer{0%{transform:rotate(0)}1%{transform:rotate(-24deg)}3%{transform:rotate(0)}5%{transform:rotate(-24deg)}7%{transform:rotate(0)}9%{transform:rotate(-24deg)}11%{transform:rotate(0)}13%,44%{transform:rotate(0)}46%{transform:rotate(-24deg)}48%{transform:rotate(0)}49%{transform:rotate(-24deg)}51%{transform:rotate(0)}52%{transform:rotate(-24deg)}54%{transform:rotate(0)}55%,100%{transform:rotate(0)}}
+        @keyframes bsChase{0%,19%{transform:translateX(0)}24%{transform:translateX(20px)}31%{transform:translateX(125px)}36%{transform:translateX(125px)}42%,100%{transform:translateX(0)}}
+        @keyframes bsTroub{0%,12%{transform:translateX(120px)}16%{transform:translateX(0)}17%{transform:translateX(-5px)}19%{transform:translateX(3px)}25%{transform:translateX(120px)}62%{transform:translateX(120px)}70%{transform:translateX(0)}71%{transform:translateX(-5px)}73%{transform:translateX(3px)}82%{transform:translateX(120px)}100%{transform:translateX(120px)}}
+        @keyframes bsPush{0%,13%{transform:rotate(0)}17%{transform:rotate(-18deg)}20%{transform:rotate(4deg)}26%,66%{transform:rotate(0)}71%{transform:rotate(-18deg)}74%{transform:rotate(4deg)}80%,100%{transform:rotate(0)}}
+        @keyframes blkA{0%,1%{opacity:0;transform:translateY(6px) scale(.5)}3%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkB{0%,5%{opacity:0;transform:translateY(6px) scale(.5)}7%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(7px,16px) rotate(48deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(7px,16px) rotate(48deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkC{0%,9%{opacity:0;transform:translateY(6px) scale(.5)}11%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes bsFound{0%,17%{opacity:0;transform:translateY(5px) scale(.7)}21%{opacity:1;transform:translateY(0) scale(1)}28%{opacity:1;transform:translateY(-5px)}33%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsFixed{0%,49%{opacity:0;transform:translateY(5px) scale(.7)}53%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-5px)}65%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsBypass{0%,73%{opacity:0;transform:translateY(5px) scale(.7)}77%{opacity:1;transform:translateY(0) scale(1)}84%{opacity:1;transform:translateY(-5px)}89%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsWave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-26deg)}}
+        @media (prefers-reduced-motion:reduce){.bots-scene .b-bob,.bots-scene .b-builder,.bots-scene .arm-build,.bots-scene .b-troub,.bots-scene .arm-push,.bots-scene .blk{animation:none}.bots-scene .blk{opacity:1}.bots-scene .pop{display:none}}
+        </style>
+        <svg viewBox="0 0 172 104" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="85.5" x2="156" y2="85.5" stroke="#e0ddd3" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="blocks">
+            <rect class="blk blk1" x="92" y="70" width="14" height="11" rx="2" fill="#2457d6"/>
+            <rect class="blk blk2" x="94" y="59" width="11" height="11" rx="2" fill="#5b8cff"/>
+            <rect class="blk blk3" x="95" y="49" width="9" height="10" rx="2" fill="#8fb0f0"/>
+          </g>
+          <g class="b-builder"><g class="b-bob">
+            <rect x="44" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="58" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="40" y="58" width="30" height="22" rx="7" fill="#16181d"/>
+            <rect x="44" y="45" width="22" height="15" rx="6" fill="#262a32"/>
+            <line x1="55" y1="45" x2="55" y2="39" stroke="#16181d" stroke-width="2"/>
+            <circle cx="55" cy="38" r="2" fill="#5b8cff"/>
+            <circle cx="50" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <circle cx="60" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <path d="M50 55.5 q5 4 10 0" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-wave"><rect x="37" y="60" width="4" height="14" rx="2" fill="#262a32"/></g>
+            <g class="arm-build"><rect x="69" y="60" width="18" height="4" rx="2" fill="#262a32"/><rect x="84" y="54" width="5" height="11" rx="1.5" fill="#2457d6"/></g>
+            <g class="speech"><rect x="31" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M45 38 l4 5 l3 -5 z" fill="#fff"/><text x="46" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+          </g><text class="botlabel" x="55" y="99" text-anchor="middle" fill="#2457d6">DEVELOPER</text></g>
+          <g class="b-troub">
+            <rect x="122" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="136" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="118" y="58" width="30" height="22" rx="7" fill="#e24b4a"/>
+            <rect x="122" y="45" width="22" height="15" rx="6" fill="#ef6b6a"/>
+            <path d="M124 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <path d="M138 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <circle cx="128" cy="51.5" r="2.2" fill="#16181d"/>
+            <circle cx="138" cy="51.5" r="2.2" fill="#16181d"/>
+            <path d="M128 55.5 q5 4 10 0" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-push"><rect x="104" y="60" width="16" height="4" rx="2" fill="#ef6b6a"/></g>
+            <g class="arm-wave2"><rect x="147" y="60" width="4" height="14" rx="2" fill="#ef6b6a"/></g>
+            <g class="speech2"><rect x="108" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M123 38 l4 5 l3 -5 z" fill="#fff"/><text x="123" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+            <text class="botlabel" x="133" y="99" text-anchor="middle" fill="#e24b4a">HACKER</text>
+          </g>
+          <g class="pop pop-found">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <ellipse cx="76" cy="35.5" rx="4" ry="5" fill="#16181d"/>
+            <line x1="72" y1="33" x2="80" y2="33" stroke="#16181d" stroke-width="1"/>
+            <line x1="71.5" y1="35.5" x2="80.5" y2="35.5" stroke="#16181d" stroke-width="1"/>
+            <line x1="72" y1="38" x2="80" y2="38" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="74" y2="28" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="78" y2="28" stroke="#16181d" stroke-width="1"/>
+            <text x="87" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bug Found!</text>
+          </g>
+          <g class="pop pop-fixed">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#a9d39a" stroke-width="1"/>
+            <path d="M72 35.5 l3 3 l6 -7" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="86" y="38.5" font-family="monospace" font-size="9" fill="#2e7d32">Bug Fixed!</text>
+          </g>
+          <g class="pop pop-bypass">
+            <rect x="60" y="27" width="90" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <text x="71" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bypassed😂</text>
+          </g>
+        </svg>
+      </div>
+
+    <div class="s-foot">&copy; 2026 · <span class="mono">crackthehack.in</span></div>
+  </aside>
+  <main class="content">
+    <div class="wu-article">
+      <article class="article">
+        <div class="post-head">
+          <div class="post-meta">
+            <span class="wu-cat">Windows</span>
+            <span><svg class="ic"><use href="#ic-calendar"/></svg> July 04, 2023</span>
+            <span><svg class="ic"><use href="#ic-clock"/></svg> 10 min read</span>
+          </div>
+          <h1>Sublime Text Build 4143: A Licence-Check Patching Case Study</h1>
+          <p class="post-lede">A step-by-step, screenshot-led examination of a legacy Sublime Text build, HexEd.it, executable modification, Windows permissions and SmartScreen.</p>
+        </div>
+        <div class="post-body">
+
+<p>This article records a reverse-engineering exercise against Sublime Text Stable Channel Build 4143. It follows the supplied POC sequence and screenshots in order: identify the build, locate the executable, open it in HexEd.it, inspect the Search panel, locate a byte-pattern match, review the edit and export stages, examine Windows permissions, and record the resulting application and SmartScreen states.</p>
+<p>The target is a historical application build. The screenshots are evidence of the workflow and visible application states. They do not independently establish the provenance of a modified executable or prove that a displayed registration state represents a valid licence.</p>
+<blockquote><p><strong>Scope of publication:</strong> This is a technical case study of executable inspection and software-tampering risks. The exact replacement byte sequence and instructions that would turn the supplied sequence into a working commercial licence bypass are omitted. The hex-editor screenshots are included with the byte-edit region obscured. This preserves the research context without distributing a ready-to-use activation patch.</p></blockquote>
+<details class="section-dropdown" id="target-and-environment">
+    <summary>
+        <span>1. Target and environment</span>
+        <span class="dropdown-icon">+</span>
+    </summary>
+
+    <div class="section-dropdown-content">
+        <p>The About dialog identifies the target as Sublime Text Stable Channel Build 4143. The supplied screenshots also show the application running in a Windows 11 virtual machine under Oracle VirtualBox.</p>
+
+        <p>For reproducibility, record the application build, operating-system build, architecture, installation path, executable size, SHA-256 hash and signature status. A version number alone is not enough to reproduce a binary-analysis result. Compiler output and code layout can differ between builds.</p>
+
+        <figure>
+            <img src="../assets/img/sublime-research/1.png" alt="Sublime Text About dialog showing Build 4143" loading="lazy">
+            <figcaption>Figure 1. About dialog showing Sublime Text Stable Channel Build 4143.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../assets/img/sublime-research/2.png" alt="Sublime Text running in the Windows virtual machine" loading="lazy">
+            <figcaption>Figure 2. SHA-256 hash and signature status.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../assets/img/sublime-research/3.png" alt="Oracle VirtualBox" loading="lazy">
+            <figcaption>Figure 3. Oracle VirtualBox.</figcaption>
+        </figure>
+
+        <figure>
+            <img src="../assets/img/sublime-research/4.png" alt="Windows 11" loading="lazy">
+            <figcaption>Figure 4. Windows 11.</figcaption>
+        </figure>
+    </div>
+</details>
+<h2 id="record-the-initial-application-state">2. Record the initial application state</h2>
+<p>The supplied evidence includes registered and unregistered UI states. Capture these before analysing the executable. Treat the state displayed by the application as an observation only. It does not prove how the state was reached or whether the application has validated a legitimate entitlement.</p>
+<figure><img src="../assets/img/sublime-research/04-unregistered-state.png" alt="Sublime Text displaying an unregistered state" loading="lazy"><figcaption>Figure 5. Unregistered state shown in the supplied evidence.</figcaption></figure>
+<h2 id="locate-and-preserve-sublime_text-exe">3. Locate and preserve <code>sublime_text.exe</code></h2>
+<p>The Explorer screenshot identifies the Sublime Text installation directory and <code>sublime_text.exe</code>. Before static analysis, preserve an untouched copy and record its metadata.</p>
+<p>The following commands collect evidence without changing the executable or its permissions:</p>
+<pre><code>Set-Location "C:\\Program Files\\Sublime Text"
+Get-Item .\\sublime_text.exe | Select-Object FullName, Length, LastWriteTime
+Get-FileHash .\\sublime_text.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\\sublime_text.exe</code></pre>
+<p>Keep the original sample and any research copy in separate directories. A SHA-256 change confirms that file content changed. It does not identify which instructions changed or whether the change is malicious.</p>
+<figure><img src="../assets/img/sublime-research/06-install-directory.png" alt="Sublime Text installation directory containing sublime_text.exe" loading="lazy"><figcaption>Figure 6. Installation directory and target executable.</figcaption></figure>
+<h2 id="open-hexeditit-and-load-the-executable">4. Open HexEd.it and load the executable</h2>
+<p>The submitted POC uses the browser-based hex editor at <a href="https://hexed.it/" target="_blank" rel="noopener noreferrer">https://hexed.it/</a>.</p>
+<ol><li>Open HexEd.it.</li><li>Select <strong>Open file</strong>.</li><li>Select the<code>sublime_text.exe</code>.</li><li>Wait for the file to load.</li><li>Confirm that the editor displays the file content.</li></ol>
+
+<figure><img src="../assets/img/sublime-research/5.png" alt="HexEd.it file-open stage with editor content obscured" loading="lazy"><figcaption>Figure 7. HexEd.it file-open stage. The editor data area is obscured in this published copy.</figcaption></figure>
+
+<h2 id="inspect-and-analyse-byte-pattern">5. Inspect the Search Panel and Analyse the Byte Pattern</h2>
+
+<p>The next stage uses the Search panel in HexEd.it to locate a sequence of bytes inside <code>sublime_text.exe</code>. Hexadecimal values represent the raw bytes stored in the executable. A sequence of bytes can encode one or more machine instructions.</p>
+
+<p>The search pattern shown in the supplied evidence is:</p>
+
+<pre><code>80 78 05 00 0F 94 C1</code></pre>
+
+<figure>
+    <img src="../assets/img/sublime-research/6.png" alt="HexEd.it Search panel showing the byte pattern" loading="lazy">
+    <figcaption>Figure 8. HexEd.it Search panel with the search pattern entered.</figcaption>
+</figure>
+
+<h3>Understanding the original instructions</h3>
+
+<p>The target uses the x86-64 instruction set. When decoded with the correct instruction boundaries, the seven bytes represent two assembly instructions:</p>
+
+<pre><code>cmp byte ptr [rax+0x05], 0x00
+sete cl</code></pre>
+
+<p>The first instruction, <code>CMP</code>, compares a byte in memory with the immediate value <code>0x00</code>.</p>
+
+<ul>
+    <li><code>RAX</code> is a 64-bit general-purpose register.</li>
+    <li><code>[RAX+0x05]</code> means the memory address five bytes beyond the address held in RAX.</li>
+    <li><code>0x00</code> is the comparison value.</li>
+</ul>
+
+<p><code>CMP</code> updates the processor's status flags. It does not store a comparison result in a destination register.</p>
+
+<p>The second instruction, <code>SETE CL</code>, reads the Zero Flag (ZF). It sets the lower eight-bit portion of RCX, known as CL, to <code>1</code> when the comparison is equal. Otherwise, it sets CL to <code>0</code>.</p>
+
+<p>In simplified terms, the two instructions perform the following operation:</p>
+
+<pre><code>if (byte_at_RAX_plus_5 == 0)
+    CL = 1;
+else
+    CL = 0;</code></pre>
+
+<p>This is a common machine-code pattern for converting a comparison into a Boolean result. The surrounding function determines how the program uses that result.</p>
+
+<h3>Locate and Replace the pattern</h3>
+
+<p>Click the<strong> Replace</strong> in HexEd.it. With the given pattern <span style="font-size:14px;">C6 40 05 01 48 85 C9</span></p>
+
+<figure>
+    <img src="../assets/img/sublime-research/7.png" alt="HexEd.it matching byte sequence" loading="lazy">
+    <figcaption>Figure 9. HexEd.it Replace operation applied to the selected byte-pattern match.</figcaption>
+</figure>
+
+
+<p>After locating the matching byte sequence, the next step in the POC is to use the <strong>Replace</strong> field in HexEd.it. The replacement pattern is entered into the field, and the <strong>Replace</strong> button applies the change to the selected match in the executable's in-memory editor view.</p>
+
+<p>HexEd.it modifies the selected bytes in the working file. This changes the machine-code content at that location. The original executable on disk remains unchanged until the edited data is exported and saved over a file.</p>
+
+<p>At this stage, the important distinction is between searching and modifying. The search operation locates the original byte sequence. The replace operation changes the matched data to the supplied replacement bytes. The resulting executable therefore contains different binary content from the original.</p>
+
+<h3>Review the binary-edit stage</h3>
+
+<p>The next screenshot documents the Replace field and the subsequent editing operation. The editor allows selected bytes to be changed directly in the executable.</p>
+
+<p>At machine-code level, changing bytes can alter the instructions the processor executes. The effect depends on the replacement encoding, instruction boundaries and surrounding program logic. A modified sequence must therefore be analysed as part of the complete function rather than as an isolated collection of hexadecimal values.</p>
+
+<p>The replacement values are omitted from this published explanation because they form the operative modification to the commercial licence-check logic.</p>
+
+<figure>
+    <img src="../assets/img/sublime-research/9.png" alt="HexEd.it binary-edit stage" loading="lazy">
+    <figcaption>Figure 10. Hex-editor Replace stage showing the selected edit operation.</figcaption>
+</figure>
+
+<figure>
+    <img src="../assets/img/sublime-research/10.png" alt="HexEd.it binary-edit stage" loading="lazy" style="padding-left: 50px;padding-right: 50px;margin-left:40px;width: 80%;">
+    <figcaption>Figure 10. Export stage shown in the supplied POC.</figcaption>
+</figure>
+
+<p>After editing, the Export operation saves the resulting file. This creates a separate binary artefact whose integrity and behaviour must be assessed independently.</p>
+
+<p>For reproducible binary research, preserve the original executable, calculate SHA-256 hashes before and after editing, and use a binary-diff tool to identify changed regions. A changed hash confirms that the files differ, but does not explain the behaviour introduced by those changes.</p>
+
+
+<h2 id="windows-permissions-and-smartscreen">9. Windows Permissions and Microsoft Defender SmartScreen</h2>
+
+<p>After exporting the edited executable, the next stage of the POC moves to the Windows terminal. It examines file permissions before attempting to launch <code>sublime_text.exe</code>.</p>
+
+<h3>Understand the Windows icacls command</h3>
+
+<p><code>icacls</code> is a Windows command-line utility for viewing and modifying access-control lists (ACLs). ACLs determine which users and groups can read, write, execute or modify a file.</p>
+
+<p>The supplied POC changes the permissions associated with the Sublime Text executable. The command uses the following permission concepts:</p>
+
+<ul>
+    <li><code>/grant:r</code> replaces previously granted permissions for the specified account.</li>
+    <li><code>Administrators</code> refers to the local Administrators group.</li>
+    <li><code>(OI)</code> represents object inheritance.</li>
+    <li><code>(CI)</code> represents container inheritance.</li>
+    <li><code>F</code> represents Full Control.</li>
+    <li><code>%USERNAME%</code> is a Windows environment variable containing the current account name.</li>
+</ul>
+
+<pre>1. <code>cd /d "C:\Program Files\Sublime Text"
+icacls sublime_text.exe</code></pre>
+
+<pre>2. <code>icacls sublime_text.exe /grant:r "Administrators:(OI)(CI)F" "%USERNAME%:(OI)(CI)F"</code></pre>
+
+<p>Changing file permissions does not validate an executable, restore its digital signature or establish that its contents are trustworthy. It only changes access rights.</p>
+
+<h3>Microsoft Defender SmartScreen warning</h3>
+
+<p>After the permission stage, the supplied screenshots show Windows displaying a Microsoft Defender SmartScreen warning when <code>sublime_text.exe</code> is launched.</p>
+
+<p>The warning states that Windows protected the PC because it could not establish sufficient trust or reputation for the application. The expanded dialog identifies:</p>
+
+<ul>
+    <li><strong>Application:</strong> sublime_text.exe</li>
+    <li><strong>Publisher:</strong> Unknown publisher</li>
+    <li><strong>Warning:</strong> Windows protected your PC.</li>
+</ul>
+
+<figure>
+    <img src="../assets/img/sublime-research/11.png" alt="Windows terminal and permission stage" loading="lazy">
+    <figcaption>Figure 13. Windows terminal stage shown in the supplied POC.</figcaption>
+</figure>
+
+<figure>
+    <img src="../assets/img/sublime-research/12.png" alt="Microsoft Defender SmartScreen warning" loading="lazy">
+    <figcaption>Figure 14. SmartScreen warning displayed when launching the executable.</figcaption>
+</figure>
+
+<p>Selecting <strong>More info</strong> displays additional application and publisher information. The expanded warning in the supplied evidence identifies the executable as <code>sublime_text.exe</code> and its publisher as <strong>Unknown publisher</strong>.</p>
+
+<p>SmartScreen reputation warnings and antivirus detections are different signals. An unknown publisher does not automatically mean that a file contains malware. However, an executable with modified contents and an unverified publisher should not be treated as trustworthy.</p>
+
+
+<h2 id="record-the-final-application-state">10. Record the Final Application State</h2>
+
+<p>After completing the previous stages, Sublime Text is launched again in the Windows 11 virtual machine. The final About dialog displays the following information:</p>
+
+<ul>
+    <li><strong>Application:</strong> Sublime Text - 4143</li>
+    <li><strong>Registration status:</strong> Registered to Unlimited User License</li>
+    <li><strong>Copyright:</strong> 2006-2022 Sublime HQ Pty Ltd</li>
+    <li><strong>Build:</strong> Stable Channel, Build 4143</li>
+</ul>
+
+<figure>
+    <img src="../assets/img/sublime-research/13.png" alt="Sublime Text Build 4143 displaying Registered to Unlimited User License" loading="lazy">
+    <figcaption>Figure 15. Final application state showing Registered to Unlimited User License.</figcaption>
+</figure>
+
+<p>This is the final visible application state recorded in the POC. It demonstrates that the application displays a registered status after the preceding executable-modification stages.</p>
+
+<p>However, the About dialog alone does not establish that Sublime Text has validated a genuine licence with its licensing infrastructure. It records the application's displayed state, not independent proof of licence entitlement.</p>
+
+<p>From a reverse-engineering perspective, this result highlights why client-side licence indicators should not serve as the sole source of trust for software entitlements.</p>
+
+<h2 id="defensive-lessons">12. Defensive Lessons</h2>
+
+<p>This investigation highlights several security considerations for software vendors and endpoint security teams.</p>
+
+<ul>
+    <li><strong>Code signing:</strong> Sign executable releases and verify Authenticode signatures before installation or execution. Treat an unexpected signature status as an integrity concern.</li>
+
+    <li><strong>Binary integrity:</strong> Maintain trusted SHA-256 hashes for application releases. Detect unexpected changes to executable files, particularly in protected installation directories.</li>
+
+    <li><strong>Licence enforcement:</strong> Avoid relying exclusively on client-side checks to enforce software entitlements. Treat local registration indicators as untrusted input and validate valuable entitlements through trusted mechanisms.</li>
+
+    <li><strong>File permissions:</strong> Apply least-privilege ACLs to application directories and executables. Standard users should not have unnecessary write or Full Control permissions over installed software.</li>
+
+    <li><strong>Application reputation:</strong> Investigate SmartScreen warnings and unknown publishers. Verify the file's origin, signature and hash before allowing execution.</li>
+
+    <li><strong>Endpoint monitoring:</strong> Monitor unexpected executable modifications, permission changes and application launches. Correlate these events to identify suspicious activity.</li>
+
+    <li><strong>Evidence preservation:</strong> Retain original binaries, record hashes and document each analysis step. Keep original and modified samples separate.</li>
+</ul>
+
+<p>For practical reverse-engineering exercises, use a purpose-built crackme, a CTF binary or a test executable that you compile yourself. These provide controlled targets for PE analysis, instruction decoding, binary comparison and control-flow investigation.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>This case study examined Sublime Text Stable Channel Build 4143 through a sequence of static binary-inspection and Windows application-testing stages. The investigation covered executable identification, hexadecimal pattern searching, binary editing, file export, Windows permissions and Microsoft Defender SmartScreen.</p>
+
+<p>The final application screenshot displayed <strong>Registered to Unlimited User License</strong>. This records the visible application state following the POC. It does not independently establish licence validity or prove the internal mechanism responsible for that state.</p>
+
+<p>The exercise demonstrates why executable integrity, code signing, access-control permissions and application reputation matter. Each provides a different security signal. Together, they help analysts assess whether an application binary remains trustworthy.</p>
+
+
+<h2 id="disclaimer">Disclaimer</h2>
+
+<p><strong>Educational and research purposes only.</strong></p>
+
+<p>This case study documents a software reverse-engineering exercise conducted in a controlled virtual machine environment. Its purpose is to explain executable analysis, hexadecimal editing concepts, x86-64 instruction decoding, Windows file permissions and application security mechanisms.</p>
+
+<p>This material is provided strictly for educational purposes. It is not intended to encourage software piracy, unauthorised licence circumvention, redistribution of modified software or infringement of intellectual property rights.</p>
+
+<p>All software remains the property of its respective owners. Users must obtain valid licences and comply with the applicable software terms and conditions. Do not apply these techniques to software or systems without appropriate authorisation.</p>
+
+<p>The author accepts no responsibility for misuse of the information presented in this write-up. Perform security research only in isolated environments and on software you are authorised to examine.</p>
+
+
+        </div>
+        <div class="post-tags"><span>Reverse Engineering</span><span>Reverse Engineering</span><span>Assembly</span><span>Software Licensing</span></div>
+        <div class="post-like"><button class="like-btn" type="button" data-like="application-binary-patching" aria-label="Like this writeup"><span class="heart">&#9829;</span> <span class="like-count">0</span> <span class="like-label">Like</span></button> <span class="hint">if this writeup helped</span></div>
+        <div class="post-nav"><a class="pn prev" href="crtp-ad-methodology.html"><small>Older</small><span>CRTP Lab Flags - The AD Attack Chain, Start to Forest Root</span></a><span></span></div>
+      </article>
+      <aside class="toc-rail"><p class="toc-title">Jump to a section</p><div class="toc"><ul>
+<li><a href="#target-and-environment">Target and environment</a></li>
+<li><a href="#record-the-initial-application-state">Initial application state</a></li>
+<li><a href="#locate-and-preserve-sublime_text-exe">Locate the executable</a></li>
+<li><a href="#open-hexeditit-and-load-the-executable">Open HexEd.it</a></li>
+<li><a href="#inspect-the-search-panel">Inspect the Search panel</a></li>
+<li><a href="#find-and-interpret-a-match">Find and interpret a match</a></li>
+<li><a href="#review-the-edit-stage">Review the edit stage</a></li>
+<li><a href="#export-the-research-copy">Export the research copy</a></li>
+<li><a href="#understand-the-windows-icacls-stage">Windows icacls stage</a></li>
+<li><a href="#interpret-the-smartscreen-result">SmartScreen result</a></li>
+<li><a href="#record-the-final-application-state">Final application state</a></li>
+<li><a href="#defensive-lessons">Defensive lessons</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ul></div></aside>
+    </div>
+  </main>
+</div>
+<script src="../assets/js/portfolio.js?v=1796773083"></script>
+</body>
+</html>
