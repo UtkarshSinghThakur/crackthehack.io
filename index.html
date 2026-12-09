@@ -1,666 +1,556 @@
-  <!DOCTYPE html>
-  <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Cyber-World</title>
-    <meta content="Little Stuff About Hacking" name="description">
-    <meta content="crackthehack,cybersecurity,ethicalhacking,hacking,hacker" name="keywords">
-    <meta name="robots" content="noindex, nofollow">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'
-   https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self';">
+  <title>Utkarsh Barethiya · Security Consultant &amp; Penetration Tester</title>
+  <meta name="description" content="Utkarsh Barethiya - Security Consultant and Penetration Tester with 2.5+ years of offensive security experience across enterprise, financial and infrastructure environments. CRTP, CEH v11, eJPT certified; CRTO in progress.">
+  <meta name="keywords" content="Utkarsh Barethiya, penetration tester, security consultant, red team, VAPT, offensive security, CRTP, CEH, eJPT, CRTO, Dublin">
+  <meta name="author" content="Utkarsh Barethiya">
 
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
-    <meta name="referrer" content="no-referrer">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Utkarsh Barethiya · Security Consultant &amp; Penetration Tester">
+  <meta property="og:description" content="Offensive security specialist - Web, API, Network, Mobile & Active Directory assessments for enterprise and financial-sector clients.">
+  <meta property="og:url" content="https://crackthehack.in/">
 
-    <link href="assets/img/favicon.png" rel="icon">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com https://crackthehack-likes.utkarshbarethiya01.workers.dev; object-src 'none'; base-uri 'self'; form-action https://api.web3forms.com https://aspen.eccouncil.org;">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link rel="icon" href="assets/img/in.png">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/icofont/icofont.min.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/venobox/venobox.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-  <link href="assets/css/style.css" rel="stylesheet">
-  </head>
-  <body>
-    <canvas id="matrix"></canvas>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=acc9">
+</head>
+<body>
 
-    <header id="header" class="header-tops">
-      <div class="container">
-        <h1>Utkarsh<span class="hero-dot">.</span></h1>
-        <h2>I'm a Passionate <span class="typed" data-typed-items="Penetration Tester|Security Consultant|Bug Bounty Hunter|Security Researcher"></span> from <span class="in">India</span></h2>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 21h14"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="ic-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"/></symbol>
+    <symbol id="ic-external" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="ic-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+    <symbol id="ic-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/></symbol>
+    <symbol id="ic-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></symbol>
+    <symbol id="ic-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ic-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></symbol>
+    <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="ic-terminal" viewBox="0 0 24 24"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
+    <symbol id="ic-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+    <symbol id="ic-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 18l3 3 6.5-6.3a4 4 0 0 0 5.2-5.4l-2.7 2.7-2.3-2.3 2.7-2.7Z"/></symbol>
+    <symbol id="ic-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+    <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="ic-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.51 11.51 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222 0 1.606-.014 2.898-.014 3.293 0 .322.216.694.825.576C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="ic-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+    <symbol id="ic-telegram" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol>
+  </svg>
 
-        <nav class="nav-menu d-none d-lg-block">
-    <ul>
-      <li class="active"><a href="#header">Home</a></li>
+  <!-- ======= Sidebar layout ======= -->
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="s-brand" href="#top" aria-label="Home"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7 L11 12 L6 17 M13 17 L20 17"/></svg></span></a>
+      <div class="s-name">Utkarsh Barethiya</div>
+      <div class="s-role">Security Consultant · Pentester</div>
+      <p class="s-bio">2.5+ years breaking enterprise &amp; financial-sector Active Directory. Based in Dublin, open to roles.</p>
+      <nav class="s-nav">
+        <a href="writeups/index.html#cat=all">Writeups</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      
+      <div class="s-socials">
+        <a href="https://www.linkedin.com/in/utkarsh-barethiya-2562b5220" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-brand"><use href="#ic-linkedin"/></svg></a>
+        <a href="https://github.com/Utkarsh-Barethiya" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic ic-brand"><use href="#ic-github"/></svg></a>
+        <a href="https://tryhackme.com/p/CrackTheHack" target="_blank" rel="noopener" aria-label="TryHackMe"><svg class="ic"><use href="#ic-terminal"/></svg></a>
+        <a href="https://t.me/Utkarsh1_01" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic ic-brand"><use href="#ic-telegram"/></svg></a>
+      </div>
+      <div class="bots-scene" aria-hidden="true" title="Build. Break. Patch. Repeat.">
+        <style>
+        .bots-scene{margin-top:auto;padding-top:4px}
+        .bots-scene svg{width:100%;height:auto;display:block;max-width:184px;margin:0 auto}
+        .bots-scene .b-bob{animation:bsBob 1.1s ease-in-out infinite}
+        .bots-scene .b-builder{animation:bsChase 20s ease-in-out infinite}
+        .bots-scene .arm-build{transform-box:fill-box;transform-origin:left center;animation:bsHammer 20s ease-in-out infinite}
+        .bots-scene .b-troub{animation:bsTroub 20s ease-in-out infinite}
+        .bots-scene .arm-push{transform-box:fill-box;transform-origin:right center;animation:bsPush 20s ease-in-out infinite}
+        .bots-scene .blk{transform-box:fill-box;transform-origin:center}
+        .bots-scene .blk1{animation:blkA 20s ease-in-out infinite}
+        .bots-scene .blk2{animation:blkB 20s ease-in-out infinite}
+        .bots-scene .blk3{animation:blkC 20s ease-in-out infinite}
+        .bots-scene .arm-wave,.bots-scene .arm-wave2{transform-box:fill-box;transform-origin:top center}
+        .bots-scene .speech,.bots-scene .speech2{opacity:0;transition:opacity .2s}
+        .bots-scene .pop{opacity:0;transform-box:fill-box;transform-origin:center}
+        .bots-scene .pop-found{animation:bsFound 20s ease-in-out infinite}
+        .bots-scene .pop-fixed{animation:bsFixed 20s ease-in-out infinite}
+        .bots-scene .pop-bypass{animation:bsBypass 20s ease-in-out infinite}
+        .bots-scene .botlabel{font-family:monospace;font-size:8px;font-weight:700;letter-spacing:.5px}
+        .bots-scene:hover .b-bob,.bots-scene:hover .b-builder,.bots-scene:hover .arm-build,.bots-scene:hover .b-troub,.bots-scene:hover .arm-push,.bots-scene:hover .blk,.bots-scene:hover .pop{animation-play-state:paused}
+        .bots-scene:hover .speech,.bots-scene:hover .speech2{opacity:1}
+        .bots-scene:hover .arm-wave{animation:bsWave .5s ease-in-out infinite}
+        .bots-scene:hover .arm-wave2{animation:bsWave .5s ease-in-out .12s infinite}
+        @keyframes bsBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+        @keyframes bsHammer{0%{transform:rotate(0)}1%{transform:rotate(-24deg)}3%{transform:rotate(0)}5%{transform:rotate(-24deg)}7%{transform:rotate(0)}9%{transform:rotate(-24deg)}11%{transform:rotate(0)}13%,44%{transform:rotate(0)}46%{transform:rotate(-24deg)}48%{transform:rotate(0)}49%{transform:rotate(-24deg)}51%{transform:rotate(0)}52%{transform:rotate(-24deg)}54%{transform:rotate(0)}55%,100%{transform:rotate(0)}}
+        @keyframes bsChase{0%,19%{transform:translateX(0)}24%{transform:translateX(20px)}31%{transform:translateX(125px)}36%{transform:translateX(125px)}42%,100%{transform:translateX(0)}}
+        @keyframes bsTroub{0%,12%{transform:translateX(120px)}16%{transform:translateX(0)}17%{transform:translateX(-5px)}19%{transform:translateX(3px)}25%{transform:translateX(120px)}62%{transform:translateX(120px)}70%{transform:translateX(0)}71%{transform:translateX(-5px)}73%{transform:translateX(3px)}82%{transform:translateX(120px)}100%{transform:translateX(120px)}}
+        @keyframes bsPush{0%,13%{transform:rotate(0)}17%{transform:rotate(-18deg)}20%{transform:rotate(4deg)}26%,66%{transform:rotate(0)}71%{transform:rotate(-18deg)}74%{transform:rotate(4deg)}80%,100%{transform:rotate(0)}}
+        @keyframes blkA{0%,1%{opacity:0;transform:translateY(6px) scale(.5)}3%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-9px,5px) rotate(-22deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkB{0%,5%{opacity:0;transform:translateY(6px) scale(.5)}7%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(7px,16px) rotate(48deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(7px,16px) rotate(48deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes blkC{0%,9%{opacity:0;transform:translateY(6px) scale(.5)}11%,16%{opacity:1;transform:none}19%,44%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}50%,71%{opacity:1;transform:none}75%,90%{opacity:1;transform:translate(-5px,26px) rotate(-58deg)}92%,100%{opacity:0;transform:translateY(6px) scale(.5)}}
+        @keyframes bsFound{0%,17%{opacity:0;transform:translateY(5px) scale(.7)}21%{opacity:1;transform:translateY(0) scale(1)}28%{opacity:1;transform:translateY(-5px)}33%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsFixed{0%,49%{opacity:0;transform:translateY(5px) scale(.7)}53%{opacity:1;transform:translateY(0) scale(1)}60%{opacity:1;transform:translateY(-5px)}65%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsBypass{0%,73%{opacity:0;transform:translateY(5px) scale(.7)}77%{opacity:1;transform:translateY(0) scale(1)}84%{opacity:1;transform:translateY(-5px)}89%{opacity:0;transform:translateY(-10px)}100%{opacity:0}}
+        @keyframes bsWave{0%,100%{transform:rotate(10deg)}50%{transform:rotate(-26deg)}}
+        @media (prefers-reduced-motion:reduce){.bots-scene .b-bob,.bots-scene .b-builder,.bots-scene .arm-build,.bots-scene .b-troub,.bots-scene .arm-push,.bots-scene .blk{animation:none}.bots-scene .blk{opacity:1}.bots-scene .pop{display:none}}
+        </style>
+        <svg viewBox="0 0 172 104" xmlns="http://www.w3.org/2000/svg">
+          <line x1="16" y1="85.5" x2="156" y2="85.5" stroke="#e0ddd3" stroke-width="1.5" stroke-linecap="round"/>
+          <g class="blocks">
+            <rect class="blk blk1" x="92" y="70" width="14" height="11" rx="2" fill="#2457d6"/>
+            <rect class="blk blk2" x="94" y="59" width="11" height="11" rx="2" fill="#5b8cff"/>
+            <rect class="blk blk3" x="95" y="49" width="9" height="10" rx="2" fill="#8fb0f0"/>
+          </g>
+          <g class="b-builder"><g class="b-bob">
+            <rect x="44" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="58" y="78" width="7" height="7" rx="2" fill="#16181d"/>
+            <rect x="40" y="58" width="30" height="22" rx="7" fill="#16181d"/>
+            <rect x="44" y="45" width="22" height="15" rx="6" fill="#262a32"/>
+            <line x1="55" y1="45" x2="55" y2="39" stroke="#16181d" stroke-width="2"/>
+            <circle cx="55" cy="38" r="2" fill="#5b8cff"/>
+            <circle cx="50" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <circle cx="60" cy="51.5" r="2.3" fill="#5b8cff"/>
+            <path d="M50 55.5 q5 4 10 0" fill="none" stroke="#5b8cff" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-wave"><rect x="37" y="60" width="4" height="14" rx="2" fill="#262a32"/></g>
+            <g class="arm-build"><rect x="69" y="60" width="18" height="4" rx="2" fill="#262a32"/><rect x="84" y="54" width="5" height="11" rx="1.5" fill="#2457d6"/></g>
+            <g class="speech"><rect x="31" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M45 38 l4 5 l3 -5 z" fill="#fff"/><text x="46" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+          </g><text class="botlabel" x="55" y="99" text-anchor="middle" fill="#2457d6">DEVELOPER</text></g>
+          <g class="b-troub">
+            <rect x="122" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="136" y="78" width="7" height="7" rx="2" fill="#b53a30"/>
+            <rect x="118" y="58" width="30" height="22" rx="7" fill="#e24b4a"/>
+            <rect x="122" y="45" width="22" height="15" rx="6" fill="#ef6b6a"/>
+            <path d="M124 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <path d="M138 45 l3 -5 l3 5 z" fill="#c0392b"/>
+            <circle cx="128" cy="51.5" r="2.2" fill="#16181d"/>
+            <circle cx="138" cy="51.5" r="2.2" fill="#16181d"/>
+            <path d="M128 55.5 q5 4 10 0" fill="none" stroke="#16181d" stroke-width="1.6" stroke-linecap="round"/>
+            <g class="arm-push"><rect x="104" y="60" width="16" height="4" rx="2" fill="#ef6b6a"/></g>
+            <g class="arm-wave2"><rect x="147" y="60" width="4" height="14" rx="2" fill="#ef6b6a"/></g>
+            <g class="speech2"><rect x="108" y="23" width="30" height="16" rx="6" fill="#fff" stroke="#d7d3c7" stroke-width="1"/><path d="M123 38 l4 5 l3 -5 z" fill="#fff"/><text x="123" y="35" text-anchor="middle" font-family="monospace" font-size="10" fill="#16181d">hii</text></g>
+            <text class="botlabel" x="133" y="99" text-anchor="middle" fill="#e24b4a">HACKER</text>
+          </g>
+          <g class="pop pop-found">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <ellipse cx="76" cy="35.5" rx="4" ry="5" fill="#16181d"/>
+            <line x1="72" y1="33" x2="80" y2="33" stroke="#16181d" stroke-width="1"/>
+            <line x1="71.5" y1="35.5" x2="80.5" y2="35.5" stroke="#16181d" stroke-width="1"/>
+            <line x1="72" y1="38" x2="80" y2="38" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="74" y2="28" stroke="#16181d" stroke-width="1"/>
+            <line x1="76" y1="30.5" x2="78" y2="28" stroke="#16181d" stroke-width="1"/>
+            <text x="87" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bug Found!</text>
+          </g>
+          <g class="pop pop-fixed">
+            <rect x="66" y="27" width="80" height="17" rx="8.5" fill="#fff" stroke="#a9d39a" stroke-width="1"/>
+            <path d="M72 35.5 l3 3 l6 -7" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="86" y="38.5" font-family="monospace" font-size="9" fill="#2e7d32">Bug Fixed!</text>
+          </g>
+          <g class="pop pop-bypass">
+            <rect x="60" y="27" width="90" height="17" rx="8.5" fill="#fff" stroke="#f0bdb8" stroke-width="1"/>
+            <text x="71" y="38.5" font-family="monospace" font-size="9" fill="#c0392b">Bypassed😂</text>
+          </g>
+        </svg>
+      </div>
+      <div class="s-foot">© 2026 · crackthehack.in</div>
+    </aside>
 
-      <li>
-        <a href="https://tryhackme.com/p/CrackTheHack" target="_blank" rel="noopener noreferrer">
-          TryHackMe
+    <main class="content" id="top">
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">Penetration testing &amp;<br>red team operations.</h1>
+      <p class="hero-lede">Web, API, network, mobile and Active Directory assessments - red &amp; purple teaming for enterprise and financial-sector clients.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact"><svg class="ic"><use href="#ic-send"/></svg> Get in touch</a>
+        <a class="btn btn-ghost" href="writeups/index.html#cat=all">Read the writeups</a>
+        <a class="btn btn-ghost" href="assets/UtkarshCV.pdf" download><svg class="ic"><use href="#ic-download"/></svg> Download CV</a>
+        <a class="btn btn-ghost" href="https://github.com/Utkarsh-Barethiya" target="_blank" rel="noopener"><svg class="ic ic-brand"><use href="#ic-github"/></svg> GitHub</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">2.5+</div><div class="lbl">Years offensive sec</div></div>
+        <div class="stat"><div class="num">1,000+</div><div class="lbl">IPs assessed</div></div>
+        <div class="stat"><div class="num">6+</div><div class="lbl">Hall of Fame</div></div>
+        <div class="stat"><div class="num">4×</div><div class="lbl">Certifications</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= About ======= -->
+  <section id="about" class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <span class="eyebrow">// About</span>
+        <h2>From bug bounties to enterprise red teaming</h2>
+        <p>A non-traditional path into offensive security - driven by curiosity and hands-on research.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-body">
+          <p>
+            I'm a <strong>Security Consultant and Penetration Tester</strong> with 2.5+ years of experience
+            delivering offensive security assessments across enterprise, financial and infrastructure environments.
+          </p>
+          <p>
+            My journey began from a non-traditional background. After a BCom (Computers), a growing interest in
+            technology and security led me to a Diploma in Cyber Security and to vulnerability research through
+            bug bounty programs - earning <strong>Hall of Fame recognition</strong> from Dell, BigBasket, Swiggy,
+            Viator, TripAdvisor and several others.
+          </p>
+          <p>
+            Since then I've built hands-on experience across <strong>Web, API, Mobile, Internal &amp; External
+            Network, Infrastructure and ATM</strong> security assessments - identifying and validating SQL Injection,
+            XSS, SSRF, IDOR, authentication &amp; authorization flaws, privilege escalation, rate-limit bypass and
+            infrastructure misconfigurations at enterprise scale.
+          </p>
+          <p>
+            I've worked with leading <strong>stock exchange and banking clients</strong> on Black, Grey and White Box
+            assessments, vulnerability assessments and <strong>Red Team exercises</strong>, and contributed to cyber
+            drills and <strong>Purple Team</strong> activities to improve detection, response and resilience.
+          </p>
+          <p>
+            I'm certified in <strong>CEH v11, eJPT and CRTP</strong> (CRTO in progress), and completing a First Class
+            Honours <strong>MSc in Cybersecurity</strong> in Ireland focused on advanced attack simulation and
+            enterprise security resilience.
+          </p>
+          <div class="focus-chips">
+            <span class="chip">Penetration Testing</span>
+            <span class="chip">Active Directory</span>
+            <span class="chip">Red Teaming</span>
+            <span class="chip">Purple Teaming</span>
+            <span class="chip">VAPT</span>
+            <span class="chip">OWASP Top 10</span>
+            <span class="chip">MITRE ATT&amp;CK</span>
+            <span class="chip">Secure SDLC</span>
+          </div>
+        </div>
+
+        <aside class="profile-card term-card">
+          <div class="term-bar">
+            <span class="term-dot" style="background:#ff5f56"></span>
+            <span class="term-dot" style="background:#ffbd2e"></span>
+            <span class="term-dot" style="background:#27c93f"></span>
+            <span class="term-title">utkarsh@crackthehack: ~</span>
+          </div>
+          <div class="term-body" id="about-term" aria-label="Live terminal demo">
+            <div class="tb-line"><span class="tb-pr">$</span> <span class="tb-cmd">whoami</span></div>
+            <div class="tb-line"><span class="tb-out">Utkarsh Barethiya - Security Consultant &amp; Pentester · Dublin, IE</span></div>
+            <div class="tb-line"><span class="tb-pr">$</span> <span class="tb-cmd">cat certs.txt</span></div>
+            <div class="tb-line"><span class="tb-out">CRTP · CEHv11 · eJPT · Available for roles</span></div>
+          </div>
+          <div class="pc-socials">
+            <a href="https://www.linkedin.com/in/utkarsh-barethiya-2562b5220" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-brand"><use href="#ic-linkedin"/></svg></a>
+            <a href="https://github.com/Utkarsh-Barethiya" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic ic-brand"><use href="#ic-github"/></svg></a>
+            <a href="https://tryhackme.com/p/CrackTheHack" target="_blank" rel="noopener" aria-label="TryHackMe"><svg class="ic"><use href="#ic-terminal"/></svg></a>
+            <a href="https://t.me/Utkarsh1_01" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic ic-brand"><use href="#ic-telegram"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Experience ======= -->
+  <section id="experience" class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <span class="eyebrow">// Experience &amp; Education</span>
+        <h2>Where I've worked and studied</h2>
+      </div>
+      <div class="two-col">
+        <div>
+          <p class="col-title">Professional Experience</p>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="when">Aug 2022 - Dec 2024</div>
+              <h3>Security Consultant</h3>
+              <div class="org">Anzen Technologies Pvt Ltd · Navi Mumbai, India<br>Clients: Leading Stock Exchange &amp; Banking Organisation</div>
+              <div class="tl-roles"><span><strong>Security Consultant</strong> · Feb 2024 - Dec 2024</span><span><strong>Associate Consultant</strong> · Aug 2022 - Jan 2024</span></div>
+              <ul>
+                <li>Reduced the attack surface across 1,000+ enterprise endpoints for a major banking client by identifying Kerberoasting vectors, privilege escalation points and lateral movement paths, prioritised by CVSS v3 and impact.</li>
+                <li>Delivered remediation for critical business-logic and authentication flaws across core web apps, REST APIs and thick/thin clients via manual payload testing, protocol analysis and SAST/DAST focused on the OWASP Top 10.</li>
+                <li>Enhanced SOC detection and alert triage through Purple Team exercises across Splunk, Forcepoint, Cisco Firewalls, EDR and Palo Alto.</li>
+                <li>Drove Secure SDLC initiatives - design-stage threat modeling, secure code reviews and coding guidelines for development teams.</li>
+                <li>Expanded testing to iOS/Android mobile apps and ATM interface hardware using black, grey and white box methodologies.</li>
+                <li>Led assessments to CERT-In testing standards for empanelled engagements.</li>
+              </ul>
+            </div>
+            <div class="tl-item">
+              <div class="when">2019 - 2021</div>
+              <h3>Bug Bounty &amp; Responsible Disclosure</h3>
+              <div class="org">Independent security researcher</div>
+              <ul>
+                <li>Discovered and responsibly disclosed vulnerabilities in production systems of Dell, Swiggy, BigBasket and others.</li>
+                <li>Received multiple Hall of Fame recognitions for responsible disclosure.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="col-title" style="margin-top:36px">Key Project</p>
+          <div class="tl-item tl-plain">
+            <div class="when" style="color:var(--accent-2)">In Progress</div>
+            <h3>ForgeAI - AI Security Learning Platform</h3>
+            <div class="org">Creator &amp; Lead Developer · Next.js · NestJS · PostgreSQL · Docker</div>
+            <ul>
+              <li>Open-source platform of intentionally vulnerable &amp; secure implementations to help the community learn AI security.</li>
+              <li>Enterprise controls: JWT auth with refresh-token rotation, RBAC, and API rate limiting.</li>
+              <li>Automated DevSecOps via GitHub Actions - SAST, SCA and container dependency scanning enforcing Secure-by-Design.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <p class="col-title">Education</p>
+          <div class="edu-card">
+            <div class="when">Apr 2025 - Jun 2026</div>
+            <h4>MSc in Cybersecurity - First Class Honours</h4>
+            <p>Dublin Business School · Dublin, Ireland</p>
+            <p style="margin-top:8px;font-size:13px">Dissertation: Enterprise Active Directory attack simulation - evaluating phishing-initiated AD compromise paths in SMEs (red/blue team risk framework).</p>
+          </div>
+          <div class="edu-card">
+            <div class="when">2018 - 2021</div>
+            <h4>Diploma - Ethical Hacking &amp; Cyber Security</h4>
+            <p>ATL Foundation · India</p>
+          </div>
+          <div class="edu-card">
+            <div class="when">2017 - 2019</div>
+            <h4>BCom with Computers</h4>
+            <p>Barkatullah University · India</p>
+          </div>
+
+          <p class="col-title" style="margin-top:30px">Recognition</p>
+          <div class="edu-card">
+            <h4 style="margin-top:0;display:flex;align-items:center;gap:9px"><svg class="ic accent"><use href="#ic-award"/></svg> Hall of Fame</h4>
+            <p>Dell · Swiggy · BigBasket · Viator · TripAdvisor &amp; more</p>
+          </div>
+          <div class="edu-card">
+            <h4 style="margin-top:0;display:flex;align-items:center;gap:9px"><svg class="ic accent"><use href="#ic-shield"/></svg> CERT-In Empanelled</h4>
+            <p>Led assessments to national cybersecurity testing standards</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Skills ======= -->
+  <section id="skills" class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <span class="eyebrow">// Capabilities</span>
+        <h2>Skills &amp; tooling</h2>
+        <p>Grouped by discipline - the areas I work in day to day.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="sc-head"><div class="sc-ico"><svg class="ic"><use href="#ic-crosshair"/></svg></div><h3>Offensive Security</h3></div>
+          <div class="skill-tags">
+            <span>Penetration Testing (VAPT)</span><span>Internal / External VAPT</span><span>Active Directory Exploitation</span>
+            <span>Privilege Escalation</span><span>Lateral Movement</span><span>Kerberoasting</span>
+            <span>Adversary Simulation</span><span>Cyberdrill</span><span>Red Teaming</span><span>Purple Teaming</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sc-head"><div class="sc-ico"><svg class="ic"><use href="#ic-code"/></svg></div><h3>Application &amp; API Security</h3></div>
+          <div class="skill-tags">
+            <span>Web / REST API Security</span><span>OWASP Top 10</span><span>Secure Code Review</span>
+            <span>Secure SDLC</span><span>Threat Modeling</span><span>SAST / DAST / SCA</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sc-head"><div class="sc-ico"><svg class="ic"><use href="#ic-tool"/></svg></div><h3>Tools &amp; Frameworks</h3></div>
+          <div class="skill-tags">
+            <span>Burp Suite Pro</span><span>Metasploit</span><span>Cobalt Strike</span><span>Nmap</span>
+            <span>Nessus Pro</span><span>Qualys</span><span>BloodHound / SharpHound</span><span>Mimikatz</span>
+            <span>OPSEC Artifact Kit</span><span>Wireshark</span><span>SQLMap</span><span>Postman</span>
+            <span>MITRE ATT&amp;CK</span><span>NIST CSF</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="sc-head"><div class="sc-ico"><svg class="ic"><use href="#ic-activity"/></svg></div><h3>Detection &amp; Automation</h3></div>
+          <div class="skill-tags">
+            <span>Splunk Enterprise</span><span>SIEM Rule Creation</span><span>Windows Event Logging</span>
+            <span>Python</span><span>Bash</span><span>Docker</span><span>Git</span><span>CI/CD (GitHub Actions)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Certifications ======= -->
+  <section id="certifications" class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <span class="eyebrow">// Credentials</span>
+        <h2>Certifications &amp; diplomas</h2>
+        <p>Independently verifiable - each card links to the official credential.</p>
+      </div>
+      <div class="cert-grid">
+
+                        <button type="button" class="cert-card cert-ip" aria-label="CRTO - in progress">
+          <span class="cert-badge">In Progress</span>
+          <div class="cert-img"><img src="assets/img/portfolio/CRTO/CRTO.jpg" alt="CRTO certificate"></div>
+          <div class="cert-body">
+            <span class="issuer">Zero-Point Security</span>
+            <h3>Certified Red Team Operator (CRTO)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-activity"/></svg> In progress</span>
+          </div>
+          <span class="cert-ip-pop" role="status">
+            <strong>In progress</strong>
+            <span>Working through Red Team Ops now - the verified certificate will appear here once I pass the exam.</span>
+          </span>
+        </button>
+
+        <a class="cert-card" href="https://www.credential.net/c9b3bf27-bb87-480e-a364-2af1315db989#acc.zRJyqDmx" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/CRTP/CRTP.jpg" alt="CRTP certificate"></div>
+          <div class="cert-body">
+            <span class="issuer">Altered Security</span>
+            <h3>Certified Red Team Professional (CRTP)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> Verify</span>
+          </div>
         </a>
-      </li>
 
-      <li><a href="#Certificate">Certificates</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <li><a href="#" class="nav-writeup" data-writeup-open>Writeup</a></li>
-    </ul>
-  </nav>
-
-        <div class="social-links">
-
-          <a href="https://github.com/Utkarsh-Barethiya" class="github" target="_blank" rel="noopener noreferrer"><i class="icofont-github"></i></a>
-          <a href="https://t.me/Utkarsh1_01" class="telegram" target="_blank" rel="noopener noreferrer"><i class="icofont-telegram"></i></a>
-          <a href="https://www.linkedin.com/in/utkarsh-barethiya-2562b5220" class="linkedin" target="_blank" rel="noopener noreferrer"><i class="icofont-linkedin"></i></a>
-          <a href="https://www.youtube.com/channel/UCo7l8n1fUzZOnuZx3d5AMJw" class="youtube" target="_blank" rel="noopener noreferrer"><i class="icofont-youtube"></i></a>
-        </div>
-
-      </div>
-    </header>
-
-    <section id="about" class="about">
-
-      <div class="about-me container">
-
-        <div class="section-title">
-          <h2>About</h2>
-          <p>Learn more about me</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-4">
-            <img src="assets/img/ceh.png" class="img-fluid" alt="" style="border-radius:25px;box-shadow:1px 1px 8px silver">
+        <a class="cert-card" href="https://certs.ine.com/26c95143-e977-49cc-b214-a4c5b33e62e3#acc.AcMHsBUY" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/ejpt/ejpt.jpg" alt="eJPT certificate"></div>
+          <div class="cert-body">
+            <span class="issuer">eLearnSecurity / INE</span>
+            <h3>Junior Penetration Tester (eJPT)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> Verify</span>
           </div>
-          <div class="col-lg-8 pt-4 pt-lg-0 content">
-            <h3>I'm an Ethical Hacker</h3>
-            <p class="font-italic">
-              I started my career at Appin Technology Lab, where I learned how things work and how things are done in this field.
-            </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="icofont-rounded-right"></i> <strong>My Humble Beginning:</strong> 2018</li>
-                  <li><i class="icofont-rounded-right"></i> <strong>Country:</strong> India</li>
-                  <li><i class="icofont-rounded-right"></i> <strong>Current Country:</strong> Ireland</li>
-                  <li><i class="icofont-rounded-right"></i> <strong>County:</strong> Dublin</li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="icofont-rounded-right"></i> <strong>Project:</strong> <a href="https://github.com/Utkarsh-Barethiya" style="text-decoration: none;" target="_blank"><img src="assets/img/git.png" width="31px" style="margin-bottom: 10px;margin-left: 4px"></a></li>
-                  <li><i class="icofont-rounded-right"></i> <strong>Ping Me:</strong> <a href="#contact" target="_blank"><img src="assets/img/email.jpg" width="35px" style="margin-bottom: 15px;margin-left: 4px"></a></li>
-                  <li><i class="icofont-rounded-right"></i> <strong>Freelance:</strong> Available</li>
-                </ul>
-              </div>
-            </div>
-            <p>
-             I am a Security Consultant and Penetration Tester with 2.5+ years of experience delivering offensive security assessments across enterprise, financial, and infrastructure environments.<br><br>
+        </a>
 
-  My journey into cybersecurity began from a non-traditional background. After completing a BCom with Computers, I developed a strong interest in technology and security, which led me to pursue a Diploma in Cyber Security and begin vulnerability research through bug bounty programs. This resulted in Hall of Fame recognition from organizations including Dell, BigBasket, Swiggy, Viator, TripAdvisor, and several others.<br><br>
-
-  Since then, I have built hands-on experience performing Web, API, Mobile, Internal & External Network, Infrastructure, and ATM security assessments. My work has involved identifying and validating vulnerabilities such as SQL Injection, XSS, SSRF, IDOR, Authentication & Authorization flaws, Privilege Escalation, Rate-Limit Bypass, and Infrastructure Misconfigurations across enterprise-scale environments.<br><br>
-
-  I have worked with leading stock exchange and banking clients, conducting Black Box, Gray Box, and White Box security assessments, vulnerability assessments, and Red Team exercises. In addition, I have participated in cyber drills and Purple Team activities, collaborating with defensive teams to improve detection, response, and overall security resilience.<br><br>
-
-  My certifications include CEHv11, eJPT, and CRTP, with CRTO currently in progress. To further strengthen my expertise, I am currently pursuing an MSc in Cyber Security in Ireland, focusing on advanced attack simulation, offensive security techniques, and enterprise security resilience.<br><br>
-
-  Through this portfolio, I share my research, projects, write-ups, certifications, and learning journey. My goal is simple: continuously improve as a security professional while helping organizations identify risks before attackers do.
-            </p>
+        <form class="cert-card" action="https://aspen.eccouncil.org/Verify" method="POST" target="_blank" rel="noopener">
+          <input type="hidden" name="txtname" value="Utkarsh Barethiya">
+          <input type="hidden" name="txtcert_number" value="ECC2985703641">
+          <div class="cert-img"><img src="assets/img/portfolio/Ceh/ceh.jpg" alt="CEH v11 certificate"></div>
+          <div class="cert-body">
+            <span class="issuer">EC-Council</span>
+            <h3>Certified Ethical Hacker (CEH v11)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> Verify</span>
           </div>
-        </div>
-      </div>
+          <button type="submit" class="cert-card-overlay" aria-label="Verify CEH v11 on EC-Council"></button>
+        </form>
 
-      <div class="skills container">
-
-        <div class="section-title">
-          <h2>Skills</h2>
-        </div>
-
-        <div class="row skills-content">
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">Web Penetration Testing</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">VAPT</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Bug Bounty Hunting</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
+        <a class="cert-card" href="https://drive.google.com/file/d/1uyoH2hW8AUJFZWZvba002bPDsYudHHvv/view" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/tryhackme/offensive_pen.png" alt="Offensive Pentesting"></div>
+          <div class="cert-body">
+            <span class="issuer">TryHackMe</span>
+            <h3>Offensive Pentesting</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> View</span>
           </div>
+        </a>
 
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill">Network Security</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Linux Security</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
-            <div class="progress">
-              <span class="skill">Web Security</span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="98" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div>
-
+        <a class="cert-card" href="https://drive.google.com/file/d/1EBWu_In-JlY3hEYjTqwRGpzKf2GMvY2c/view" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/tryhackme/jr_pen.png" alt="Jr Penetration Tester"></div>
+          <div class="cert-body">
+            <span class="issuer">TryHackMe</span>
+            <h3>Jr. Penetration Tester</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> View</span>
           </div>
+        </a>
 
-        </div>
-
-      </div>
-
-      <div class="interests container">
-
-        <div class="section-title">
-          <h2>Interests</h2>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-3 col-md-4">
-            <div class="icon-box">
-              <img src="assets/img/music.png" style="padding-right: 10px" width="40px;">
-              <h3>Listening to Music</h3>
-            </div>
+        <a class="cert-card" href="https://drive.google.com/file/d/1_x29-9i3YClNceCWFi-aQZ5cBAPKXfWS/view" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/ATL_Cert/IS.jpg" alt="Information Security Expert diploma"></div>
+          <div class="cert-body">
+            <span class="issuer">ACSE · ATL Foundation</span>
+            <h3>Information Security Expert (CISE)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> View</span>
           </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-            <div class="icon-box">
-              <img src="assets/img/travel.png" style="padding-right: 10px;" width="40px">
-              <h3>Travelling</h3>
-            </div>
+        </a>
+
+        <a class="cert-card" href="https://drive.google.com/file/d/1OVvLCB1eToqS7oxs2NCRX8I_sAxD9D5s/view" target="_blank" rel="noopener">
+          <div class="cert-img"><img src="assets/img/portfolio/ATL_Cert/N+.jpg" alt="Networking Expert diploma"></div>
+          <div class="cert-body">
+            <span class="issuer">ACSE · ATL Foundation</span>
+            <h3>Networking Expert (N+)</h3>
+            <span class="verify"><svg class="ic"><use href="#ic-external"/></svg> View</span>
           </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-md-0">
-            <div class="icon-box">
-              <img src="assets/img/game.png" style="padding-right: 10px" width="40px">
-              <h3>Gaming</h3>
-            </div>
+        </a>
+
+        <div class="cert-card" style="cursor:default">
+          <div class="cert-img" style="background:linear-gradient(135deg,rgba(36,87,214,.07),rgba(36,87,214,.02))">
+            <svg class="ic" style="width:30px;height:30px;color:var(--muted-2)"><use href="#ic-plus"/></svg>
           </div>
-          <div class="col-lg-3 col-md-4 mt-4 mt-lg-0">
-            <div class="icon-box">
-              <img src="assets/img/hack.jpg" style="background-color: white;border-radius: 9px" width="30px">
-              <h3 style="margin-left: 5px">Hacking</h3>
-            </div>
-          </div>
-        </div>
-      </div>
-  <div class="term">
-              <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026 All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
-                          </div>
-    </section>
-
-    <section id="resume" class="resume">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Resume</h2>
-          <p>Check My Resume</p>
-          <a href="assets/utkarsh-cv.pdf" download class="btn-resume-download">
-            <i class="fas fa-download"></i> Download Resume
-          </a>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-6">
-
-            <div class="resume-card">
-              <h3 class="resume-title">Professional Summary</h3>
-              <div class="resume-item pb-0">
-                <p>Security Consultant with 2.5+ years of hands-on experience conducting offensive security engagements, Active Directory exploitation, and web application assessments for enterprise banking environments. Holds a First Class Honours MSc in Cybersecurity and CEHv11, eJPT and CRTP certificates. Proven ability to bridge offensive security findings with Secure SDLC engineering, CI/CD security automation, and threat modeling.</p>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Technical Skills</h3>
-              <div class="resume-item">
-                <ul>
-                  <li><span class="skill-cat">Offensive Security</span>: Penetration Testing (VAPT), Active Directory Exploitation, Privilege Escalation, Lateral Movement, Kerberoasting, Adversary Simulation, Red Teaming, Purple Teaming.</li>
-                  <li><span class="skill-cat">Software &amp; Application Security</span>: Web/REST API Security, OWASP Top 10, Secure Code Review, Secure SDLC, Design-Stage Threat Modeling, SAST/DAST/SCA Integration</li>
-                  <li><span class="skill-cat">Programming &amp; Automation</span>: Python, Bash, JavaScript/TypeScript (Next.js, NestJS), SQL (PostgreSQL), Docker, Git, CI/CD (GitHub Actions).</li>
-                  <li><span class="skill-cat">SIEM &amp; Incident Detection</span>: Splunk Enterprise, Windows Event Logging (Event IDs 4624, 4672, 4688), SIEM Rule Creation, MITRE ATT&amp;CK Mapping.</li>
-                  <li><span class="skill-cat">Tools &amp; Frameworks</span>: Burp Suite Pro, Metasploit, Nmap, Nessus Pro, Mimikatz, BloodHound, SharpHound, Wireshark, SQLMap, Postman, CVSS, NIST CSF, and many more.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Professional Experience</h3>
-              <div class="resume-item">
-                <h4>Associate Security Consultant → Security Consultant</h4>
-                <h5>Aug-2022 – Dec-2024</h5>
-                <p><em>Anzen Technologies Pvt Ltd, Navi Mumbai, India</em></p>
-                <p><em>Key Client Engagements: Leading Stock Exchange | Leading Banking Organisation</em></p>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Roles &amp; Responsibilities</h3>
-              <div class="resume-item">
-                <p>Reduced the attack surface across 1,000+ enterprise endpoints for a major banking client by identifying Kerberoasting vectors, privilege escalation points and lateral movement opportunities prioritized for remediation based on CVSS v3 scores and impact analysis.</p>
-              </div>
-              <div class="resume-item">
-                <p>Provided remediation recommendations for critical business logic and authentication flaws discovered across the enterprise's core web applications, REST APIs and thick/thin clients during manual payload testing, protocol level analysis and SAST/DAST evaluations focused on OWASP Top 10.</p>
-              </div>
-              <div class="resume-item">
-                <p>Enhanced SOC detection capabilities and alert triage accuracy by contributing to Purple Team exercises and real world cyber defence simulations across Splunk, Forcepoint, Cisco Firewalls, EDR platforms and Palo Alto networks.</p>
-              </div>
-              <div class="resume-item">
-                <p>Drove Secure SDLC initiatives within the organization by conducting design-stage threat modeling, code reviews for proposed bug fixes and secure coding guidelines for development teams during various stages of the software development lifecycle.</p>
-              </div>
-              <div class="resume-item">
-                <p>Expanded security testing expertise to include iOS/Android mobile apps and ATM interface hardware using a combination of black-box, grey-box and white-box testing methodologies.</p>
-              </div>
-              <div class="resume-item">
-                <p>Led security assessments to CERT-In prescribed national testing standards, producing reports for CERT-In empanelled engagements.</p>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="col-lg-6">
-
-            <div class="resume-card">
-              <h3 class="resume-title">Key Projects &amp; Open Source (GitHub)</h3>
-              <div class="resume-item">
-                <h4>ForgeAI – AI Security Learning Platform</h4>
-                <h5>Creator &amp; Lead Developer (In Progress)</h5>
-                <ul>
-                  <li><p>Designing and developing an open-source AI Security Learning Platform using Next.js, NestJS, PostgreSQL and Docker to deepen my understanding of AI Security and secure software development while encouraging the security community to learn, contribute and grow together through intentionally vulnerable and secure application implementations.</p></li>
-                  <li><p>Implemented enterprise-grade security controls including JWT authentication with refresh token rotation, Role-Based Access Control (RBAC), and API rate limiting.</p></li>
-                  <li><p>Established automated DevSecOps pipelines through GitHub Actions, implementing SAST, SCA, and container dependency scanning to enforce Secure-by-Design principles.</p></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Bug Bounty &amp; Responsible Disclosure</h3>
-              <div class="resume-item">
-                <ul>
-                  <li>Identified and responsibly disclosed vulnerabilities in production systems of organisations including Dell, Swiggy, BigBasket &amp; others and received multiple Hall of Fame recognitions for responsible disclosure contributions.</li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Education</h3>
-              <div class="resume-item">
-                <h4>MSc in Cybersecurity (First Class Honours)</h4>
-                <p><em>Dublin Business School | Dublin, Ireland <span class="edu-dates">April 2025 – June 2026</span></em></p>
-                <p><em><b>Dissertation: Enterprise Active Directory Attack Simulation: Evaluating Phishing Initiated Active Directory Compromise Paths in SMEs: A Simulation Based Red and Blue Team Risk Assessment Framework</b></em></p>
-                <ul>
-                  <li><p>Built a virtual enterprise AD lab with Windows server, clients, and Kali Linux, which emulates the attack chain for phishing, enumeration, credential harvesting, and lateral movement.</p></li>
-                  <li><p>Deployed Splunk enterprise with universal forwarders to collect Windows security logs and built search queries to detect anomalous events and possible privilege elevation attempts (Event IDs 4624, 4672, 4688).</p></li>
-                  <li><p>Developed an enterprise-level risk assessment framework for red/blue teaming that utilizes ATT&amp;CK® mitigation framework and maps attack procedures to the corresponding SIEM event detection capabilities.</p></li>
-                </ul>
-              </div>
-            </div>
-
-            <div class="resume-card">
-              <h3 class="resume-title">Certifications</h3>
-              <div class="resume-item">
-                <h5>2021 - Present</h5>
-                <ul>
-                  <li>Certified Red Team Operator (CRTO) | In Progress...<br><a href="https://training.zeropointsecurity.co.uk/courses/red-team-ops" target="_blank" class="cert-link">Zero-Point Security</a></li>
-                  <li>Certified Red Team Professional (CRTP)<br><a href="https://www.credential.net/c9b3bf27-bb87-480e-a364-2af1315db989#acc.zRJyqDmx" target="_blank" class="cert-link">Altered Security.</a></li>
-                  <li>Certificate of Certified Ethical Hacker (CEH-V11)<br><a href="https://drive.google.com/file/d/14BjaVU-tHD_mbQvOSi6mtdGkMS5KIPVR/view" target="_blank" class="cert-link">EC-Council.</a></li>
-                  <li>Certificate of Junior Penetration Tester (eJPT)<br><a href="https://certs.ine.com/26c95143-e977-49cc-b214-a4c5b33e62e3#acc.AcMHsBUY" target="_blank" class="cert-link">eLearnSecurity.</a></li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-   <div class="term">
-       <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026 All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
-   </div>
-    </section>
-
-    <section id="portfolio" class="portfolio">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Ethical Hacking</h2>
-          <p style="font-size: 20px;">Little Stuff About Hacking</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="portfolio-flters">
-              <li data-filter="*" class="filter-active">All</li>
-
-              <a href="android/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Android Hacking" style="color: white"><li>Android Hacking</li></a>
-
-              <a href="linux/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Linux Hacking" style="color: white"><li>Linux Hacking</li></a>
-
-              <a href="windows/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Windows Hacking" style="color: white"><li>Windows Hacking</li></a>
-
-              <a href="wifi/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="WiFi Hacking" style="color: white"><li>WiFi Hacking</li></a>
-
-              <a href="website/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Website Hacking" style="color: white"><li>Website Hacking</li></a>
-
-              <a href="social/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Account Hacking" style="color: white"><li>Account Hacking</li></a>
-
-            </ul>
+          <div class="cert-body">
+            <span class="issuer">Continuous learning</span>
+            <h3>More on the way &amp; beyond</h3>
+            <span class="verify">Soon</span>
           </div>
         </div>
 
-        <div class="row portfolio-container">
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Android">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/android.png" class="img-fluid" alt="" width="280px">
-              <div class="portfolio-info">
-                <h4>Android Hacking</h4>
-                <div class="portfolio-links">
-                  <a href="android/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Android Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Linux">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/linux.png" class="img-fluid" alt="" width="300px">
-              <div class="portfolio-info">
-                <h4>Linux Hacking</h4>
-                <div class="portfolio-links">
-                  <a href="linux/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Linux Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/windows.png" class="img-fluid" alt="" width="280px">
-              <div class="portfolio-info">
-                <h4>Windows Hacking</h4>
-                <div class="portfolio-links">
-                 <a href="windows/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Windows Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Wifi">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/wifi.png" class="img-fluid" alt="" width="250px">
-              <div class="portfolio-info">
-                <h4>Wi-Fi Hacking</h4>
-                <div class="portfolio-links">
-                  <a href="wifi/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Wi-Fi Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-
-          </div>
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Web">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/website.png" class="img-fluid" alt="" width="400px">
-              <div class="portfolio-info">
-                <h4>Website Hacking</h4>
-                <div class="portfolio-links">
-                  <a href="website/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Website Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-           <div class="col-lg-4 col-md-6 portfolio-item filter-Account">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/social.png" class="img-fluid" alt="" width="350px">
-              <div class="portfolio-info">
-                <h4>Social-Media Account Hacking</h4>
-                <div class="portfolio-links">
-                  <a href="social/index.html" data-gall="portfolioDetailsGallery" data-vbtype="iframe" class="venobox" title="Social-Media Account Hacking"><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-      <div class="term">
-      <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026  All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
-    </div>
-    </section>
-
-  <section id="Certificate" class="portfolio">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Some Certifications &amp; Diplomas</h2>
-          <p style="font-size: 20px;">If You Are Online, By Default You Are Vulnerable...</p>
-        </div>
-
-        <div class="row">
-          <div class="col-lg-12 d-flex justify-content-center">
-            <ul id="cert-flters">
-
-              <a href="https://drive.google.com/file/d/14BjaVU-tHD_mbQvOSi6mtdGkMS5KIPVR/view" title="CEH-V11" style="color: white" target="_blank"><li>CEH-V11</li></a>
-
-              <a href="https://certs.ine.com/26c95143-e977-49cc-b214-a4c5b33e62e3#acc.AcMHsBUY" title="eJPt" style="color: white" target="_blank"><li>eJPt</li></a>
-
-              <a href="https://www.credential.net/c9b3bf27-bb87-480e-a364-2af1315db989#acc.zRJyqDmx" style="color: white" target="_blank"><li>CRTP</li></a>
-
-              <a href="https://drive.google.com/file/d/1EBWu_In-JlY3hEYjTqwRGpzKf2GMvY2c/view" style="color: white" target="_blank"><li>JPT</li></a>
-
-              <a href="https://drive.google.com/file/d/1uyoH2hW8AUJFZWZvba002bPDsYudHHvv/view" style="color: white" target="_blank"><li>OPT</li></a>
-
-              <a href="https://drive.google.com/file/d/1_x29-9i3YClNceCWFi-aQZ5cBAPKXfWS/view?usp=sharing" title="Information Security Expert" style="color: white" target="_blank"><li>ISE</li></a>
-
-              <a href="https://drive.google.com/file/d/1OVvLCB1eToqS7oxs2NCRX8I_sAxD9D5s/view?usp=sharing" title="Networking N+" style="color: white" target="_blank"><li>N +</li></a>
-
-            </ul>
-          </div>
-        </div>
-
-   <div class="row portfolio-container">
-        <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-             <div class="portfolio-wrap">
-               <img src="assets/img/portfolio/ceh/ceh.jpg" class="img-fluid" alt="" width="340px">
-                 <div class="portfolio-info">
-                  <div class="portfolio-links">
-                 <a href="https://drive.google.com/file/d/14BjaVU-tHD_mbQvOSi6mtdGkMS5KIPVR/view?usp=sharing" title="Certified Ethical Hacker" target="_blank"><h4>CEH-V11 Certificate</h4><i class="bx bx-link"></i>
-                </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-      <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/ejpt/ejpt.jpg" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                 <a href="https://certs.ine.com/26c95143-e977-49cc-b214-a4c5b33e62e3#acc.AcMHsBUY" title="eLearnSecurity Junior Penetration Tester" target="_blank"><h4>eLearnSecurity Junior Penetration Tester</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-    <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/crtp/crtp.jpg" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                 <a href="https://www.credential.net/c9b3bf27-bb87-480e-a364-2af1315db989#acc.zRJyqDmx" target="_blank"><h4>Certified Red Team Professional</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-       <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/tryhackme/junior-penetration-tester.png" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                 <a href="https://drive.google.com/file/d/1EBWu_In-JlY3hEYjTqwRGpzKf2GMvY2c/view?usp=drive_link" target="_blank"><h4>Jr. Penetration Tester</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/tryhackme/offensive-pentesting.png" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                 <a href="https://drive.google.com/file/d/1uyoH2hW8AUJFZWZvba002bPDsYudHHvv/view?usp=drive_link" target="_blank"><h4>Offensive Pentesting</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Android">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/atl-cert/information-security-expert.jpg" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                  <a href="https://drive.google.com/file/d/1_x29-9i3YClNceCWFi-aQZ5cBAPKXfWS/view?usp=sharing" title="Certified Information Security Expert" target="_blank"><h4>Information Security Expert Certificate</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 portfolio-item filter-Win">
-            <div class="portfolio-wrap">
-              <img src="assets/img/portfolio/atl-cert/network-plus.jpg" class="img-fluid" alt="" width="340px">
-              <div class="portfolio-info">
-                <div class="portfolio-links">
-                 <a href="https://drive.google.com/file/d/1OVvLCB1eToqS7oxs2NCRX8I_sAxD9D5s/view?usp=sharing" title="Networking N+" target="_blank"><h4>Networking-Expert Certificate</h4><i class="bx bx-link"></i></a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-      <div class="term">
-      <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026 All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
-    </div>
-    </section>
-
-    <section id="contact" class="contact">
-      <div class="container">
-
-        <div class="section-title">
-          <h2>Contact</h2>
-          <p>Contact Me</p>
-        </div>
-
-        <div class="row mt-2">
-          <div class="col-md-6 mt-4 d-flex align-items-stretch">
-            <div class="wrapper">
-      <form action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="f9fe9c30-8076-4be5-8e7b-7b22b7ff9450">
-        <div class="dbl-field">
-          <div class="field">
-            <input type="text" name="name" placeholder="Enter your name" required autocomplete="off" minlength="3" maxlength="30">
-            <i class='fas fa-user'></i>
-          </div>
-          <div class="field">
-            <input type="email" name="email" placeholder="Enter your email" required autocomplete="off" minlength="12" maxlength="40">
-            <i class='fas fa-envelope'></i>
-          </div>
-        </div>
-        <div class="message">
-          <textarea placeholder="Write your message" name="message" required autocomplete="off" minlength="3" maxlength="500"></textarea>
-          <i class="material-icons">message</i>
-        </div>
-        <div style="text-align: center;">
-          <br>
-            <button class="glow-on-hover" type="submit" name="submit">Submit</button>
-          </div>
-      </form>
-    </div>
-          </div>
-          <div class="col-md-6 mt-4 mt-md-0 d-flex align-items-stretch">
-            <div class="info-box">
-              <i class="bx bx-share-alt"></i>
-              <h3>Social Profiles</h3>
-              <div class="social-links">
-                <a href="https://t.me/Utkarsh1_01" class="telegram" target="_blank" rel="noopener noreferrer"><i class="icofont-telegram"></i></a>
-                <a href="https://www.linkedin.com/in/utkarsh-barethiya-2562b5220" target="_blank" rel="noopener noreferrer" class="linkedin"><i class="icofont-linkedin"></i></a>
-                <a href="https://github.com/Utkarsh-Barethiya" target="_blank" rel="noopener noreferrer" class="github"><i class="icofont-github"></i></a>
-              </div>
-              <div class="wrap">
-               <img src="assets/img\deadsec.png" class="ds">
-               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-       <div class="term" style="padding-top: 200px">
-        <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026 All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
-    </div>
-    </section>
-
-    <div class="writeup-modal" id="writeupModal" data-writeup-modal role="dialog" aria-modal="true" aria-labelledby="writeupModalTitle" aria-hidden="true">
-      <div class="writeup-modal-backdrop" data-writeup-close></div>
-      <div class="writeup-modal-panel" role="document">
-        <button type="button" class="writeup-modal-close" data-writeup-close aria-label="Close">&times;</button>
-        <div class="writeup-modal-icon" aria-hidden="true"><i class="icofont-lock"></i></div>
-        <span class="writeup-modal-label">Writeups</span>
-        <h3 id="writeupModalTitle">Coming Soon</h3>
-        <p>I'm working on a dedicated writeups page — Active Directory exploitation, web application security, API testing, Windows &amp; Linux internals, exploit development and CTF walkthroughs.</p>
-        <div class="writeup-modal-status">
-          <span class="writeup-modal-dot"></span>
-          <code>Initializing writeup vault...</code>
-        </div>
-        <button type="button" class="writeup-modal-btn" data-writeup-close>Got It</button>
       </div>
     </div>
+  </section>
 
-    <script src="assets/vendor/jquery/jquery.min.js"></script>
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/vendor/jquery.easing/jquery.easing.min.js"></script>
-    <script src="assets/vendor/waypoints/jquery.waypoints.min.js"></script>
-    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-    <script src="assets/vendor/venobox/venobox.min.js"></script>
+  <!-- ======= Contact ======= -->
+  <section id="contact" class="section">
+    <div class="container reveal">
+      <div class="section-head">
+        <span class="eyebrow">// Contact</span>
+        <h2>Let's work together</h2>
+        <p>Open to security consulting, penetration testing roles and freelance engagements.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel">
+          <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="f9fe9c30-8076-4be5-8e7b-7b22b7ff9450">
+            <input type="hidden" name="subject" value="New message from crackthehack.in">
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" type="text" name="name" placeholder="Your name" required minlength="2" maxlength="60" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" type="email" name="email" placeholder="you@example.com" required maxlength="80" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="How can I help?" required minlength="10" maxlength="800"></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center"><svg class="ic"><use href="#ic-send"/></svg> Send message</button>
+            <p id="form-status" class="form-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
 
-    <script src="assets/js/main.js"></script>
-   <div class="term">
-      <a href="privacy-policy/index.html" target="_blank" style="margin-right: 15px">Copyright &copy;2026 All Rights Reserved
-                  <span style="margin-right: 5px">Privacy</span>
-                      <span>Terms</span></a>
+        <div class="contact-panel info">
+          <div class="info-row">
+            <div class="ico"><svg class="ic"><use href="#ic-pin"/></svg></div>
+            <div class="meta"><small>Based in</small><span>Dublin, Ireland</span></div>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg class="ic"><use href="#ic-check"/></svg></div>
+            <div class="meta"><small>Availability</small><span>Open to roles &amp; freelance</span></div>
+          </div>
+          <div class="info-row">
+            <div class="ico"><svg class="ic ic-brand"><use href="#ic-github"/></svg></div>
+            <div class="meta"><small>Projects</small><span>github.com/Utkarsh-Barethiya</span></div>
+          </div>
+          <div class="info-socials">
+            <a href="https://www.linkedin.com/in/utkarsh-barethiya-2562b5220" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic ic-brand"><use href="#ic-linkedin"/></svg></a>
+            <a href="https://github.com/Utkarsh-Barethiya" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic ic-brand"><use href="#ic-github"/></svg></a>
+            <a href="https://tryhackme.com/p/CrackTheHack" target="_blank" rel="noopener" aria-label="TryHackMe"><svg class="ic"><use href="#ic-terminal"/></svg></a>
+            <a href="https://t.me/Utkarsh1_01" target="_blank" rel="noopener" aria-label="Telegram"><svg class="ic ic-brand"><use href="#ic-telegram"/></svg></a>
+          </div>
+        </div>
+      </div>
     </div>
-    <script src="assets/js/matrix.js"></script>
-  </body>
-  </html>
+  </section>
+    </main>
+  </div>
+
+  <script src="assets/js/portfolio.js?v=acc9"></script>
+</body>
+</html>
